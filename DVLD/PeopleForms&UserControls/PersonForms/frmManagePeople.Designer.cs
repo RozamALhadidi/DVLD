@@ -42,7 +42,7 @@
             this.showDetailsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.addNewUserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.EditUserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.EditPersonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.DeleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
             this.sendEmailToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -164,68 +164,68 @@
             this.showDetailsToolStripMenuItem,
             this.toolStripMenuItem1,
             this.addNewUserToolStripMenuItem,
-            this.EditUserToolStripMenuItem,
+            this.EditPersonToolStripMenuItem,
             this.DeleteToolStripMenuItem,
             this.toolStripMenuItem2,
             this.sendEmailToolStripMenuItem,
             this.phoneCallToolStripMenuItem});
             this.cmsUserOptions.Name = "cmsUserOptions";
-            this.cmsUserOptions.Size = new System.Drawing.Size(232, 232);
+            this.cmsUserOptions.Size = new System.Drawing.Size(253, 232);
             // 
             // showDetailsToolStripMenuItem
             // 
             this.showDetailsToolStripMenuItem.Image = global::DVLD.Properties.Resources.member_list;
             this.showDetailsToolStripMenuItem.Name = "showDetailsToolStripMenuItem";
-            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(231, 36);
+            this.showDetailsToolStripMenuItem.Size = new System.Drawing.Size(252, 36);
             this.showDetailsToolStripMenuItem.Text = "&Show Details";
             this.showDetailsToolStripMenuItem.Click += new System.EventHandler(this.showDetailsToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(228, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(249, 6);
             // 
             // addNewUserToolStripMenuItem
             // 
             this.addNewUserToolStripMenuItem.Image = global::DVLD.Properties.Resources.user_add;
             this.addNewUserToolStripMenuItem.Name = "addNewUserToolStripMenuItem";
-            this.addNewUserToolStripMenuItem.Size = new System.Drawing.Size(231, 36);
-            this.addNewUserToolStripMenuItem.Text = "&Add New User";
-            this.addNewUserToolStripMenuItem.Click += new System.EventHandler(this.addNewUserToolStripMenuItem_Click);
+            this.addNewUserToolStripMenuItem.Size = new System.Drawing.Size(252, 36);
+            this.addNewUserToolStripMenuItem.Text = "&Add New Person";
+            this.addNewUserToolStripMenuItem.Click += new System.EventHandler(this.addNewPersonToolStripMenuItem_Click);
             // 
-            // EditUserToolStripMenuItem
+            // EditPersonToolStripMenuItem
             // 
-            this.EditUserToolStripMenuItem.Image = global::DVLD.Properties.Resources.user_gear;
-            this.EditUserToolStripMenuItem.Name = "EditUserToolStripMenuItem";
-            this.EditUserToolStripMenuItem.Size = new System.Drawing.Size(231, 36);
-            this.EditUserToolStripMenuItem.Text = "&Edit User";
-            this.EditUserToolStripMenuItem.Click += new System.EventHandler(this.EditUserToolStripMenuItem_Click);
+            this.EditPersonToolStripMenuItem.Image = global::DVLD.Properties.Resources.user_gear;
+            this.EditPersonToolStripMenuItem.Name = "EditPersonToolStripMenuItem";
+            this.EditPersonToolStripMenuItem.Size = new System.Drawing.Size(252, 36);
+            this.EditPersonToolStripMenuItem.Text = "&Edit Person";
+            this.EditPersonToolStripMenuItem.Click += new System.EventHandler(this.EditPersonToolStripMenuItem_Click);
             // 
             // DeleteToolStripMenuItem
             // 
             this.DeleteToolStripMenuItem.Image = global::DVLD.Properties.Resources.delete_user;
             this.DeleteToolStripMenuItem.Name = "DeleteToolStripMenuItem";
-            this.DeleteToolStripMenuItem.Size = new System.Drawing.Size(231, 36);
-            this.DeleteToolStripMenuItem.Text = "&Delete User";
-            this.DeleteToolStripMenuItem.Click += new System.EventHandler(this.DeleteToolStripMenuItem_Click);
+            this.DeleteToolStripMenuItem.Size = new System.Drawing.Size(252, 36);
+            this.DeleteToolStripMenuItem.Text = "&Delete Person";
+            this.DeleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(228, 6);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(249, 6);
             // 
             // sendEmailToolStripMenuItem
             // 
             this.sendEmailToolStripMenuItem.Image = global::DVLD.Properties.Resources.envelope_plus;
             this.sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
-            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(231, 36);
+            this.sendEmailToolStripMenuItem.Size = new System.Drawing.Size(252, 36);
             this.sendEmailToolStripMenuItem.Text = "Send E&mail";
             // 
             // phoneCallToolStripMenuItem
             // 
             this.phoneCallToolStripMenuItem.Image = global::DVLD.Properties.Resources.phone_plus;
             this.phoneCallToolStripMenuItem.Name = "phoneCallToolStripMenuItem";
-            this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(231, 36);
+            this.phoneCallToolStripMenuItem.Size = new System.Drawing.Size(252, 36);
             this.phoneCallToolStripMenuItem.Text = "&Phone Call";
             // 
             // pbUsersTitle
@@ -354,7 +354,7 @@
         private System.Windows.Forms.ToolStripMenuItem showDetailsToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem addNewUserToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem EditUserToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem EditPersonToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem DeleteToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem sendEmailToolStripMenuItem;

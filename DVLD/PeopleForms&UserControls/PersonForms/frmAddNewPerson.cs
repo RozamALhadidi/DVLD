@@ -1,19 +1,12 @@
 ﻿using DVLD_BusinessLayers;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DVLD.People
 {
     public partial class frmAddNewPerson : Form
     {
-        clsPerson person;
+        private clsPerson person;
 
         public frmAddNewPerson()
         {
@@ -26,6 +19,5 @@ namespace DVLD.People
         {
             this.BackColor = AppTheme.FormBackColor;
         }
-
     }
 }

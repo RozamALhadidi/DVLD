@@ -93,6 +93,16 @@ namespace DVLD.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        public static System.Drawing.Bitmap boss {
+            get {
+                object obj = ResourceManager.GetObject("boss", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         public static System.Drawing.Bitmap calendar {
             get {
                 object obj = ResourceManager.GetObject("calendar", resourceCulture);
@@ -783,6 +793,26 @@ namespace DVLD.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        public static System.Drawing.Bitmap male_human_group_of_men_with_ties {
+            get {
+                object obj = ResourceManager.GetObject("male-human-group-of-men-with-ties", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap male_human_group_of_men_with_ties2 {
+            get {
+                object obj = ResourceManager.GetObject("male-human-group-of-men-with-ties2", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         public static System.Drawing.Bitmap male_user_128x {
             get {
                 object obj = ResourceManager.GetObject("male-user-128x", resourceCulture);
@@ -1056,6 +1086,16 @@ namespace DVLD.Properties {
         public static System.Drawing.Bitmap users_alt__1_ {
             get {
                 object obj = ResourceManager.GetObject("users-alt (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap users_alt2 {
+            get {
+                object obj = ResourceManager.GetObject("users-alt2", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
