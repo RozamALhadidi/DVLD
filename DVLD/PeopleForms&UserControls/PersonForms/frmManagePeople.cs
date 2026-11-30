@@ -48,7 +48,14 @@ namespace DVLD.People
             DataTable dtPeople = clsPerson.GetAllPeopleForDGV();
             dgvManagePeople.DataSource = dtPeople;
             lblTotalRecords.Text = dtPeople.DefaultView.Count.ToString();
+
+            if (dgvManagePeople.Columns.Count > 0)
+            {
+                EditDataGridViewShape();
+                ChangeDataGridViewHeadersName();
+            }
         }
+
 
         private void EditDataGridViewShape()
         {
@@ -106,7 +113,7 @@ namespace DVLD.People
             RefreshData(); 
         }
 
-        private void addNewUserToolStripMenuItem_Click(object sender, EventArgs e)
+        private void addNewPersonToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Form frm = new frmAddNewPerson();
             frm.ShowDialog();
@@ -139,7 +146,7 @@ namespace DVLD.People
             }
         }
 
-        private void EditUserToolStripMenuItem_Click(object sender, EventArgs e)
+        private void EditPersonToolStripMenuItem_Click(object sender, EventArgs e)
         {
             short SelectedID = GetSelectedID();
             if (SelectedID == -1)
@@ -154,28 +161,28 @@ namespace DVLD.People
             }
         }
 
-        private void DeleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            short SelectedID = GetSelectedID();
-            if (SelectedID == -1)
+            short selectedID = GetSelectedID();
+            if (selectedID == -1)
             {
-                MessageBox.Show("Please select a valid person first!", "User Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a valid person first!", "Person Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to delete Person with ID [{SelectedID}]?",
+                $"Are you sure you want to delete person with ID [{selectedID}]?",
                 "Confirm Delete",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2); 
+                MessageBoxDefaultButton.Button2);
 
             if (confirm == DialogResult.Yes)
             {
-                if (clsPerson.DeletePerson(SelectedID))
+                if (clsUser.DeleteUser(selectedID))
                 {
                     MessageBox.Show("Person has been deleted successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    RefreshData();
+                    RefreshData(); 
                 }
                 else
                 {
@@ -239,10 +246,12 @@ namespace DVLD.People
             if (selectedHeader == "Person ID")
             {
                 dtPeople.DefaultView.RowFilter = string.Format("[{0}] = {1}", realColumnName, filterValue);
+      
             }
             else
             {
-                dtPeople.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", realColumnName, filterValue);
+               dtPeople.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", realColumnName, filterValue);
+
             }
 
             lblTotalRecords.Text = dtPeople.DefaultView.Count.ToString();

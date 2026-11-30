@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DVLD.PeopleForms_UserControls;
 
 namespace DVLD
 {
@@ -59,6 +60,12 @@ namespace DVLD
         private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Form frm = new frmManagePeople();
+            frm.Show();
+        }
+
+        private void usersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form frm = new frmManageUser();
             frm.Show();
         }
     }
