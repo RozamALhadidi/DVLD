@@ -64,6 +64,12 @@
     <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.Designer.cs">
       <DependentUpon>frmAddNewPerson.cs</DependentUpon>
     </Compile>
+    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.Designer.cs">
+      <DependentUpon>uctrlPersonDetailsWithFilter.cs</DependentUpon>
+    </Compile>
     <Compile Include="PeopleForms&amp;UserControls\UserForms\frmAddUser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -167,6 +173,9 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Theme\SlateRenderer.cs" />
+    <Compile Include="Theme\SlateTabControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Theme\SlateTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -178,6 +187,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\frmManagePeople.resx">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.resx">
+      <DependentUpon>uctrlPersonDetailsWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmAddUser.resx">
+      <DependentUpon>frmAddUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmManageUser.resx">
       <DependentUpon>frmManageUser.cs</DependentUpon>
@@ -548,6 +563,45 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\boss.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\member-search.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user-add1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\member-search %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\right.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user-permissions.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user-permissions1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key %283%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user-permissions %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key %284%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key %283%291.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

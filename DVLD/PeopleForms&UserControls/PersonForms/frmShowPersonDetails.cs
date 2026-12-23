@@ -24,7 +24,6 @@ namespace DVLD.People
 
             this.Size = AppTheme.UserFormsSize;
 
-         uctrlPersonDetails1.OnCloseClicked += () => this.Close();
 
            
 
@@ -38,6 +37,9 @@ namespace DVLD.People
             this.BackColor = AppTheme.FormBackColor;
         }
 
-      
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

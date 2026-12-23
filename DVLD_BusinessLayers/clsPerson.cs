@@ -82,6 +82,29 @@ namespace DVLD_BusinessLayers
             }
             
         }
+        public static clsPerson GetPersonByNationalNO(string NationalityNo)
+        {
+            short NationalityCountryID = -1, Gender = -1, PersonID = -1;
+            string FirstName = "", SecondName = "", ThirdName = "", LastName = ""
+              , Email = "",
+                Phone = "", Address = "", ImagePath = "";
+            DateTime DateOfBirth = DateTime.Now;
+
+            if (clsPersonDataAccess.GetPersonByNationalNO(NationalityNo, ref PersonID,   ref NationalityCountryID,
+               ref FirstName, ref SecondName, ref ThirdName, ref LastName, ref DateOfBirth,
+               ref Gender, ref Email, ref Phone, ref Address, ref ImagePath))
+            {
+                return new clsPerson(PersonID, NationalityNo, NationalityCountryID,
+                    FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gender,
+                    Email, Phone, Address, ImagePath);
+            }
+            else
+            {
+
+                return null;
+            }
+
+        }
         private bool _AddNewPerson()
         {
             this.PersonID = clsPersonDataAccess.AddNewPerson(this.NationalityNo, this.NationalityCountryID, this.FirstName

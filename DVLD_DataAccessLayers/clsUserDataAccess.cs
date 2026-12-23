@@ -51,7 +51,7 @@ namespace DVLD_DataAccessLayers
         {
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"inster into Users (PersonID,UserName,Password,IsActive)
+            string query = @"Insert into Users (PersonID,UserName,Password,IsActive)
                     values(@PersonID,@UserName,@Password,@IsActive)
                     select scope_identity()";
 
@@ -85,9 +85,12 @@ namespace DVLD_DataAccessLayers
             short AffectedRows = 0;
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"update  Users 
-                    set @PersonID=PersonID, @UserName=UserName,@Password=Password,@IsActive=IsActive
-                        where @UserID=UserID";
+            string query = @"UPDATE Users
+                 SET PersonID = @PersonID,
+                     UserName = @UserName,
+                     Password = @Password,
+                     IsActive = @IsActive
+                 WHERE UserID = @UserID";
 
             SqlCommand cmd = new SqlCommand(query,con );
 
@@ -145,16 +148,19 @@ namespace DVLD_DataAccessLayers
         {
             DataTable dt = new DataTable();
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = "select UserID,PersonID,UserName,IsActive from Users";
+            string query = "select Users.UserID,Users.PersonID,FullName=People.FirstName + ' '" +
+                "+ People.SecondName + ' ' + ISNULL(People.ThirdName + ' ','') +People.LastName," +
+                "Users.UserName , Users.IsActive from Users INNER JOIN People " +
+                "ON Users.PersonID= People.PersonID";   
 
             SqlCommand cmd = new SqlCommand(query, con);
             try
             {
                 con.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
-                if(reader.Read())
+                if(reader.HasRows)
                 {
-                    dt .Load( reader);
+                    dt.Load( reader);
                 }
             }
             catch(Exception ex)

@@ -69,6 +69,61 @@ namespace DVLD_DataAccessLayers
 
             return isfound;
         }
+        public static bool GetPersonByNationalNO(string NationalNo,ref short PersonId,
+           ref short NationalityCountryID, ref string FirstName,
+           ref string SecondName, ref string ThirdName, ref string LastName,
+           ref DateTime DateOfBirth, ref short gender, ref string email, ref string phone,
+           ref string address, ref string ImagePath)
+        {
+            SqlConnection Connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "select * from People where NationalNo = @NationalNo";
+            SqlCommand cmd = new SqlCommand(query, Connection);
+
+            cmd.Parameters.AddWithValue("@NationalNo", NationalNo);
+            bool isfound = false;
+            try
+            {
+                Connection.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+
+                if (reader.Read())
+                {
+                    PersonId = Convert.ToInt16(reader["PersonID"]);
+                    NationalityCountryID = Convert.ToInt16(reader["NationalityCountryID"]);
+                    FirstName = (string)reader["FirstName"];
+                    SecondName = (string)reader["SecondName"];
+                    ThirdName = reader["ThirdName"] != DBNull.Value ? (string)reader["ThirdName"] : "";
+                    LastName = (string)reader["LastName"];
+
+                    DateOfBirth = reader["DateOfBirth"] != DBNull.Value ?
+                     Convert.ToDateTime(reader["DateOfBirth"]) : DateTime.MinValue;
+
+                    gender = Convert.ToInt16(reader["Gendor"]);
+                    phone = (string)reader["Phone"];
+                    email = reader["Email"] != DBNull.Value ? (string)reader["Email"] : "";
+                    address = (string)reader["Address"];
+                    ImagePath = reader["ImagePath"] == DBNull.Value ?
+                        "" : reader["ImagePath"].ToString();
+                    isfound = true;
+                }
+                else
+                {
+                    isfound = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                Connection.Close();
+            }
+
+            return isfound;
+        }
 
         public static short AddNewPerson(string NationalNo,
              short NationalityCountryID,  string FirstName,

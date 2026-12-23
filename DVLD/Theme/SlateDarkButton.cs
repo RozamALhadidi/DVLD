@@ -36,6 +36,8 @@ namespace DVLD
             this.BackColor = normalBack;
             this.ForeColor = textLight;
             this.Font = new Font("Alexandria", 11F, FontStyle.Bold);
+            this.TextAlign = ContentAlignment.MiddleCenter;
+            this.ImageAlign = ContentAlignment.MiddleLeft;
             this.Cursor = Cursors.Hand;
             this.Size = new Size(150, 42);
 
@@ -151,35 +153,170 @@ namespace DVLD
                 g.DrawPath(pen, path);
             }
 
-            Size textSize = TextRenderer.MeasureText(this.Text, this.Font);
-
             if (this.Image != null)
             {
-                int imageWidth = this.Image.Width;
-                int spacing = 8;
-                int totalWidth = imageWidth + spacing + textSize.Width;
+                const int spacing = 8;
+                Rectangle contentBounds = Rectangle.FromLTRB(
+                    this.Padding.Left,
+                    this.Padding.Top,
+                    this.ClientSize.Width - this.Padding.Right,
+                    this.ClientSize.Height - this.Padding.Bottom);
+                Size textSize = TextRenderer.MeasureText(this.Text, this.Font, Size.Empty, TextFormatFlags.NoPadding);
 
-                int startX = (this.Width - totalWidth) / 2;
-                int imageY = (this.Height - this.Image.Height) / 2;
+                bool imageOnRight = this.ImageAlign == ContentAlignment.TopRight ||
+                                    this.ImageAlign == ContentAlignment.MiddleRight ||
+                                    this.ImageAlign == ContentAlignment.BottomRight;
+                bool imageAbove = this.ImageAlign == ContentAlignment.TopCenter;
+                bool imageBelow = this.ImageAlign == ContentAlignment.BottomCenter;
+
+                int groupWidth = imageAbove || imageBelow
+                    ? Math.Max(this.Image.Width, textSize.Width)
+                    : this.Image.Width + spacing + textSize.Width;
+                int groupHeight = imageAbove || imageBelow
+                    ? this.Image.Height + spacing + textSize.Height
+                    : Math.Max(this.Image.Height, textSize.Height);
+
+                Rectangle groupBounds = GetAlignedBounds(contentBounds, new Size(groupWidth, groupHeight), this.TextAlign);
+                Rectangle imageBounds;
+                Rectangle textBounds;
+
+                if (imageAbove)
+                {
+                    imageBounds = new Rectangle(groupBounds.Left + (groupBounds.Width - this.Image.Width) / 2,
+                                                groupBounds.Top, this.Image.Width, this.Image.Height);
+                    textBounds = new Rectangle(groupBounds.Left, groupBounds.Top + this.Image.Height + spacing,
+                                               groupBounds.Width, textSize.Height);
+                }
+                else if (imageBelow)
+                {
+                    textBounds = new Rectangle(groupBounds.Left, groupBounds.Top,
+                                               groupBounds.Width, textSize.Height);
+                    imageBounds = new Rectangle(groupBounds.Left + (groupBounds.Width - this.Image.Width) / 2,
+                                                groupBounds.Top + textSize.Height + spacing,
+                                                this.Image.Width, this.Image.Height);
+                }
+                else
+                {
+                    int imageX = imageOnRight ? groupBounds.Right - this.Image.Width : groupBounds.Left;
+                    int textX = imageOnRight ? groupBounds.Left : groupBounds.Left + this.Image.Width + spacing;
+                    imageBounds = new Rectangle(imageX,
+                        GetAlignedImageY(groupBounds, this.Image.Height, this.ImageAlign),
+                        this.Image.Width, this.Image.Height);
+                    textBounds = new Rectangle(textX,
+                        groupBounds.Top + (groupBounds.Height - textSize.Height) / 2,
+                        textSize.Width, textSize.Height);
+                }
 
                 // تقليل شفافية الأيقونة أيضاً عند التعطيل لتبدو باهتة بوضوح
                 Color iconTint = this.Enabled ? textColor : Color.FromArgb(120, disabledText);
 
                 using (ImageAttributes imageAttr = GetTintedImageAttributes(iconTint))
                 {
-                    Rectangle destRect = new Rectangle(startX, imageY, imageWidth, this.Image.Height);
-                    g.DrawImage(this.Image, destRect, 0, 0, this.Image.Width, this.Image.Height, GraphicsUnit.Pixel, imageAttr);
+                    g.DrawImage(this.Image, imageBounds, 0, 0, this.Image.Width, this.Image.Height, GraphicsUnit.Pixel, imageAttr);
                 }
 
-                int textX = startX + imageWidth + spacing;
-                int textY = (this.Height - textSize.Height) / 2;
-                TextRenderer.DrawText(g, this.Text, this.Font, new Point(textX, textY), textColor);
+                TextRenderer.DrawText(g, this.Text, this.Font, textBounds, textColor,
+                    TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
             }
             else
             {
-                TextFormatFlags flags = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter;
+                TextFormatFlags flags = GetTextFormatFlags(this.TextAlign);
                 TextRenderer.DrawText(g, this.Text, this.Font, this.ClientRectangle, textColor, flags);
             }
+        }
+
+        private static TextFormatFlags GetTextFormatFlags(ContentAlignment alignment)
+        {
+            TextFormatFlags flags = TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding;
+
+            switch (alignment)
+            {
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.MiddleLeft:
+                case ContentAlignment.BottomLeft:
+                    flags |= TextFormatFlags.Left;
+                    break;
+                case ContentAlignment.TopRight:
+                case ContentAlignment.MiddleRight:
+                case ContentAlignment.BottomRight:
+                    flags |= TextFormatFlags.Right;
+                    break;
+                default:
+                    flags |= TextFormatFlags.HorizontalCenter;
+                    break;
+            }
+
+            switch (alignment)
+            {
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.TopCenter:
+                case ContentAlignment.TopRight:
+                    flags |= TextFormatFlags.Top;
+                    break;
+                case ContentAlignment.BottomLeft:
+                case ContentAlignment.BottomCenter:
+                case ContentAlignment.BottomRight:
+                    flags |= TextFormatFlags.Bottom;
+                    break;
+                default:
+                    flags |= TextFormatFlags.VerticalCenter;
+                    break;
+            }
+
+            return flags;
+        }
+
+        private static Rectangle GetAlignedBounds(Rectangle bounds, Size size, ContentAlignment alignment)
+        {
+            int x;
+            int y;
+
+            switch (alignment)
+            {
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.MiddleLeft:
+                case ContentAlignment.BottomLeft:
+                    x = bounds.Left;
+                    break;
+                case ContentAlignment.TopRight:
+                case ContentAlignment.MiddleRight:
+                case ContentAlignment.BottomRight:
+                    x = bounds.Right - size.Width;
+                    break;
+                default:
+                    x = bounds.Left + (bounds.Width - size.Width) / 2;
+                    break;
+            }
+
+            switch (alignment)
+            {
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.TopCenter:
+                case ContentAlignment.TopRight:
+                    y = bounds.Top;
+                    break;
+                case ContentAlignment.BottomLeft:
+                case ContentAlignment.BottomCenter:
+                case ContentAlignment.BottomRight:
+                    y = bounds.Bottom - size.Height;
+                    break;
+                default:
+                    y = bounds.Top + (bounds.Height - size.Height) / 2;
+                    break;
+            }
+
+            return new Rectangle(x, y, size.Width, size.Height);
+        }
+
+        private static int GetAlignedImageY(Rectangle groupBounds, int imageHeight, ContentAlignment alignment)
+        {
+            if (alignment == ContentAlignment.TopLeft || alignment == ContentAlignment.TopRight)
+                return groupBounds.Top;
+
+            if (alignment == ContentAlignment.BottomLeft || alignment == ContentAlignment.BottomRight)
+                return groupBounds.Bottom - imageHeight;
+
+            return groupBounds.Top + (groupBounds.Height - imageHeight) / 2;
         }
 
         private ImageAttributes GetTintedImageAttributes(Color tintColor)

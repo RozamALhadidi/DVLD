@@ -19,6 +19,7 @@ namespace DVLD.People
        private bool _PersonImg = false;
         private string _PersonSourceImgPath = "";
         public event Action onCloseCliked;
+        public event Action<short> GetID;
 
         clsPerson Person;
 
@@ -222,6 +223,7 @@ namespace DVLD.People
             if(Person.Save())
             {
                 AfterSuccessfullSave();
+                GetID?.Invoke(Person.PersonID);
             }
             else
             {
