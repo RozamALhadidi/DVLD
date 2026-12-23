@@ -146,7 +146,7 @@ namespace DVLD.PeopleForms_UserControls
         private void tbConfirmPassword_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
 
-            errorConfirmPassword.SetError(
+            errorConfirmPasswordProvider.SetError(
                 tbConfirmPassword,
                 IsPasswordConfirmed() ? "" : "Confirm Password Is Not Match!");
 
@@ -158,7 +158,15 @@ namespace DVLD.PeopleForms_UserControls
             string username = tbUsername.Text;
             bool islongenough = username.Length >= 8;
 
-            errorUserName.SetError(tbUsername, islongenough ? "" : "Username Must Be 8 Letters At Least!");
+            errorUserNameProvider.SetError(tbUsername, islongenough ? "" : "Username Must Be 8 Letters At Least!");
         }
+
+        private void btnPrevoius_Click(object sender, EventArgs e)
+        {
+            if (stcPersonInfo.SelectedIndex == stcPersonInfo.TabPages.Count -1)
+                stcPersonInfo.SelectedIndex--;
+        }
+
+        
     }
 }

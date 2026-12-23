@@ -52,6 +52,7 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
                 _NationalNo = txtFilter.Text.Trim();
                 clsPerson person = clsPerson.GetPersonByNationalNO(_NationalNo);
                 _PersonID = (person != null) ? person.PersonID : (short)-1;
+                GetID.Invoke(_PersonID);
             }
 
             if (_PersonID != -1)

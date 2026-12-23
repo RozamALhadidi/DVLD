@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.slatePanel2 = new SlatePanel();
-            this.crownLabel9 = new ReaLTaiizor.Controls.CrownLabel();
             this.slatePanel1 = new SlatePanel();
             this.btnSearchUser = new DVLD.SlateDarkButton();
             this.label2 = new System.Windows.Forms.Label();
@@ -37,6 +36,7 @@
             this.txtFilter = new DVLD.SlateTextBox();
             this.cbFilter = new DVLD.SlateComboBox();
             this.uctrlPersonDetails1 = new DVLD.People.uctrlPersonDetails();
+            this.crownLabel9 = new ReaLTaiizor.Controls.CrownLabel();
             this.slatePanel2.SuspendLayout();
             this.slatePanel1.SuspendLayout();
             this.SuspendLayout();
@@ -51,17 +51,6 @@
             this.slatePanel2.Name = "slatePanel2";
             this.slatePanel2.Size = new System.Drawing.Size(145, 88);
             this.slatePanel2.TabIndex = 201;
-            // 
-            // crownLabel9
-            // 
-            this.crownLabel9.AutoSize = true;
-            this.crownLabel9.Font = new System.Drawing.Font("Alexandria", 15.85714F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.crownLabel9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
-            this.crownLabel9.Location = new System.Drawing.Point(12, 14);
-            this.crownLabel9.Name = "crownLabel9";
-            this.crownLabel9.Size = new System.Drawing.Size(127, 64);
-            this.crownLabel9.TabIndex = 201;
-            this.crownLabel9.Text = "Filter";
             // 
             // slatePanel1
             // 
@@ -157,6 +146,17 @@
             this.uctrlPersonDetails1.Size = new System.Drawing.Size(1673, 734);
             this.uctrlPersonDetails1.TabIndex = 0;
             // 
+            // crownLabel9
+            // 
+            this.crownLabel9.AutoSize = true;
+            this.crownLabel9.Font = new System.Drawing.Font("Alexandria", 15.85714F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.crownLabel9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
+            this.crownLabel9.Location = new System.Drawing.Point(12, 14);
+            this.crownLabel9.Name = "crownLabel9";
+            this.crownLabel9.Size = new System.Drawing.Size(127, 64);
+            this.crownLabel9.TabIndex = 201;
+            this.crownLabel9.Text = "Filter";
+            // 
             // uctrlPersonDetailsWithFilter
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
@@ -181,11 +181,11 @@
         private People.uctrlPersonDetails uctrlPersonDetails1;
         private SlatePanel slatePanel1;
         private SlatePanel slatePanel2;
-        private ReaLTaiizor.Controls.CrownLabel crownLabel9;
         private SlateTextBox txtFilter;
         private SlateComboBox cbFilter;
         private System.Windows.Forms.Label label2;
         private SlateDarkButton btnSearchUser;
         private SlateDarkButton btnAddUser;
+        private ReaLTaiizor.Controls.CrownLabel crownLabel9;
     }
 }
