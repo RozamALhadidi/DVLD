@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DVLD_BusinessLayers
@@ -71,7 +72,14 @@ namespace DVLD_BusinessLayers
         {
             return (clsUserDataAccess.GetAllUsers());
         }
-
+        public static bool IsUserNameTaken(string username)
+        {
+            return (clsUserDataAccess.IsUserNameTaken(username));
+        }
+        public static bool IsPersonHasUser(short  personid)
+        {
+            return (clsUserDataAccess.IsPersonHasUser(personid));
+        }
         public bool Save()
         {
             switch (this._Mode)

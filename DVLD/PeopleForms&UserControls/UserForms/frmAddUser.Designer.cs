@@ -40,6 +40,7 @@
             this.crownLabel1 = new ReaLTaiizor.Controls.CrownLabel();
             this.slatePanel1 = new SlatePanel();
             this.crownLabel17 = new System.Windows.Forms.Label();
+            this.lblPasswordRules = new System.Windows.Forms.Label();
             this.crownLabel2 = new System.Windows.Forms.Label();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -54,12 +55,11 @@
             this.tbUsername = new DVLD.SlateTextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.btnPrevoius = new DVLD.SlateDarkButton();
+            this.btnPrevious = new DVLD.SlateDarkButton();
             this.btnClose = new DVLD.SlateDarkButton();
             this.btnSave = new DVLD.SlateDarkButton();
             this.errorUserNameProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.errorConfirmPasswordProvider = new System.Windows.Forms.ErrorProvider(this.components);
-            this.lblPasswordRules = new System.Windows.Forms.Label();
             this.stcPersonInfo.SuspendLayout();
             this.tpPersonalInfo.SuspendLayout();
             this.tpLoginInfo.SuspendLayout();
@@ -157,7 +157,7 @@
             this.tpLoginInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.tpLoginInfo.Controls.Add(this.slatePanel2);
             this.tpLoginInfo.Controls.Add(this.slatePanel1);
-            this.tpLoginInfo.Controls.Add(this.btnPrevoius);
+            this.tpLoginInfo.Controls.Add(this.btnPrevious);
             this.tpLoginInfo.ForeColor = System.Drawing.Color.White;
             this.tpLoginInfo.Location = new System.Drawing.Point(4, 38);
             this.tpLoginInfo.Name = "tpLoginInfo";
@@ -224,6 +224,16 @@
             this.crownLabel17.Size = new System.Drawing.Size(131, 49);
             this.crownLabel17.TabIndex = 265;
             this.crownLabel17.Text = "User ID:";
+            // 
+            // lblPasswordRules
+            // 
+            this.lblPasswordRules.AutoSize = true;
+            this.lblPasswordRules.Font = new System.Drawing.Font("Alexandria", 8.142858F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPasswordRules.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            this.lblPasswordRules.Location = new System.Drawing.Point(765, 338);
+            this.lblPasswordRules.Name = "lblPasswordRules";
+            this.lblPasswordRules.Size = new System.Drawing.Size(0, 34);
+            this.lblPasswordRules.TabIndex = 264;
             // 
             // crownLabel2
             // 
@@ -355,6 +365,7 @@
             this.tbUsername.Name = "tbUsername";
             this.tbUsername.Size = new System.Drawing.Size(260, 36);
             this.tbUsername.TabIndex = 274;
+            this.tbUsername.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbUsername_KeyPress);
             this.tbUsername.Validating += new System.ComponentModel.CancelEventHandler(this.tbUsername_Validating);
             // 
             // label1
@@ -377,22 +388,22 @@
             this.pictureBox3.TabIndex = 272;
             this.pictureBox3.TabStop = false;
             // 
-            // btnPrevoius
+            // btnPrevious
             // 
-            this.btnPrevoius.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.btnPrevoius.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnPrevoius.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPrevoius.Font = new System.Drawing.Font("Alexandria", 11F, System.Drawing.FontStyle.Bold);
-            this.btnPrevoius.ForeColor = System.Drawing.Color.White;
-            this.btnPrevoius.Image = global::DVLD.Properties.Resources.left;
-            this.btnPrevoius.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnPrevoius.Location = new System.Drawing.Point(1340, 861);
-            this.btnPrevoius.Name = "btnPrevoius";
-            this.btnPrevoius.Size = new System.Drawing.Size(251, 68);
-            this.btnPrevoius.TabIndex = 206;
-            this.btnPrevoius.Text = "Previous";
-            this.btnPrevoius.UseVisualStyleBackColor = false;
-            this.btnPrevoius.Click += new System.EventHandler(this.btnPrevoius_Click);
+            this.btnPrevious.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
+            this.btnPrevious.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPrevious.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrevious.Font = new System.Drawing.Font("Alexandria", 11F, System.Drawing.FontStyle.Bold);
+            this.btnPrevious.ForeColor = System.Drawing.Color.White;
+            this.btnPrevious.Image = global::DVLD.Properties.Resources.left;
+            this.btnPrevious.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPrevious.Location = new System.Drawing.Point(1340, 861);
+            this.btnPrevious.Name = "btnPrevious";
+            this.btnPrevious.Size = new System.Drawing.Size(251, 68);
+            this.btnPrevious.TabIndex = 206;
+            this.btnPrevious.Text = "Previous";
+            this.btnPrevious.UseVisualStyleBackColor = false;
+            this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
             // 
             // btnClose
             // 
@@ -435,16 +446,6 @@
             // errorConfirmPasswordProvider
             // 
             this.errorConfirmPasswordProvider.ContainerControl = this;
-            // 
-            // lblPasswordRules
-            // 
-            this.lblPasswordRules.AutoSize = true;
-            this.lblPasswordRules.Font = new System.Drawing.Font("Alexandria", 8.142858F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPasswordRules.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.lblPasswordRules.Location = new System.Drawing.Point(765, 338);
-            this.lblPasswordRules.Name = "lblPasswordRules";
-            this.lblPasswordRules.Size = new System.Drawing.Size(0, 34);
-            this.lblPasswordRules.TabIndex = 264;
             // 
             // frmAddUser
             // 
@@ -490,7 +491,7 @@
         private SlateDarkButton btnClose;
         private SlateDarkButton btnSave;
         private SlatePanel slatePanel2;
-        private SlateDarkButton btnPrevoius;
+        private SlateDarkButton btnPrevious;
         private ReaLTaiizor.Controls.CrownLabel crownLabel1;
         private System.Windows.Forms.ErrorProvider errorUserNameProvider;
         private SlatePanel slatePanel1;

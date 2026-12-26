@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
@@ -172,6 +173,58 @@ namespace DVLD_DataAccessLayers
                 con.Close();
             }
             return dt;
+        }
+        public static bool IsUserNameTaken(string Username)
+        {
+            bool isTaken = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "select 1 from Users where Username= @Username";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@Username", Username);
+
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                isTaken = (obj != null);   
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+            return isTaken;
+       
+    }
+        public static bool IsPersonHasUser(short PersonID)
+        {
+            bool HasPerson = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "select 1 from Users where PersonID= @PersonID";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@PersonID", PersonID);
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                HasPerson = (obj != null);
+            }
+            catch(Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+            }
+            return HasPerson;
         }
 
 

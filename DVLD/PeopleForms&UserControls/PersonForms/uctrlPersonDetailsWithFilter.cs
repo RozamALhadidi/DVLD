@@ -52,7 +52,15 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
                 _NationalNo = txtFilter.Text.Trim();
                 clsPerson person = clsPerson.GetPersonByNationalNO(_NationalNo);
                 _PersonID = (person != null) ? person.PersonID : (short)-1;
-                GetID.Invoke(_PersonID);
+
+                if (_PersonID == -1)
+                {
+                    MessageBox.Show($"No person found with national number {_NationalNo}", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    GetID?.Invoke(-1);
+                    return;
+                }
+
+                GetID?.Invoke(_PersonID);
             }
 
             if (_PersonID != -1)
