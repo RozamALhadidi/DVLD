@@ -106,7 +106,7 @@
             this.slatePanel1.Controls.Add(this.pictureBox3);
             this.slatePanel1.Location = new System.Drawing.Point(25, 56);
             this.slatePanel1.Name = "slatePanel1";
-            this.slatePanel1.Size = new System.Drawing.Size(1498, 707);
+            this.slatePanel1.Size = new System.Drawing.Size(1498, 612);
             this.slatePanel1.TabIndex = 282;
             // 
             // crownLabel17
@@ -125,7 +125,7 @@
             this.lblPasswordRules.AutoSize = true;
             this.lblPasswordRules.Font = new System.Drawing.Font("Alexandria", 8.142858F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPasswordRules.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.lblPasswordRules.Location = new System.Drawing.Point(765, 338);
+            this.lblPasswordRules.Location = new System.Drawing.Point(763, 324);
             this.lblPasswordRules.Name = "lblPasswordRules";
             this.lblPasswordRules.Size = new System.Drawing.Size(0, 34);
             this.lblPasswordRules.TabIndex = 264;
@@ -135,7 +135,7 @@
             this.crownLabel2.AutoSize = true;
             this.crownLabel2.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.crownLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.crownLabel2.Location = new System.Drawing.Point(144, 332);
+            this.crownLabel2.Location = new System.Drawing.Point(144, 307);
             this.crownLabel2.Name = "crownLabel2";
             this.crownLabel2.Size = new System.Drawing.Size(161, 49);
             this.crownLabel2.TabIndex = 269;
@@ -144,7 +144,7 @@
             // pictureBox4
             // 
             this.pictureBox4.Image = global::DVLD.Properties.Resources.user_permissions__1_;
-            this.pictureBox4.Location = new System.Drawing.Point(354, 551);
+            this.pictureBox4.Location = new System.Drawing.Point(354, 532);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(66, 62);
             this.pictureBox4.TabIndex = 279;
@@ -153,7 +153,7 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = global::DVLD.Properties.Resources.circle_user__2_;
-            this.pictureBox1.Location = new System.Drawing.Point(350, 207);
+            this.pictureBox1.Location = new System.Drawing.Point(350, 200);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(44, 40);
             this.pictureBox1.TabIndex = 270;
@@ -170,7 +170,7 @@
             this.chkbIsActive.Enable = true;
             this.chkbIsActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.chkbIsActive.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(116)))), ((int)(((byte)(125)))), ((int)(((byte)(132)))));
-            this.chkbIsActive.Location = new System.Drawing.Point(458, 565);
+            this.chkbIsActive.Location = new System.Drawing.Point(458, 546);
             this.chkbIsActive.Name = "chkbIsActive";
             this.chkbIsActive.Size = new System.Drawing.Size(138, 16);
             this.chkbIsActive.TabIndex = 278;
@@ -178,7 +178,7 @@
             // pictureBox5
             // 
             this.pictureBox5.Image = global::DVLD.Properties.Resources.key__4_;
-            this.pictureBox5.Location = new System.Drawing.Point(350, 321);
+            this.pictureBox5.Location = new System.Drawing.Point(350, 296);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(66, 62);
             this.pictureBox5.TabIndex = 268;
@@ -189,7 +189,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.label3.Location = new System.Drawing.Point(161, 551);
+            this.label3.Location = new System.Drawing.Point(161, 532);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(144, 49);
             this.label3.TabIndex = 277;
@@ -210,7 +210,7 @@
             this.tbConfirmPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbConfirmPassword.Font = new System.Drawing.Font("Alexandria", 10F);
             this.tbConfirmPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tbConfirmPassword.Location = new System.Drawing.Point(458, 462);
+            this.tbConfirmPassword.Location = new System.Drawing.Point(458, 435);
             this.tbConfirmPassword.Name = "tbConfirmPassword";
             this.tbConfirmPassword.Size = new System.Drawing.Size(260, 36);
             this.tbConfirmPassword.TabIndex = 276;
@@ -221,7 +221,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.label2.Location = new System.Drawing.Point(144, 208);
+            this.label2.Location = new System.Drawing.Point(144, 201);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(171, 49);
             this.label2.TabIndex = 271;
@@ -233,10 +233,11 @@
             this.tbPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbPassword.Font = new System.Drawing.Font("Alexandria", 10F);
             this.tbPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tbPassword.Location = new System.Drawing.Point(454, 338);
+            this.tbPassword.Location = new System.Drawing.Point(454, 313);
             this.tbPassword.Name = "tbPassword";
             this.tbPassword.Size = new System.Drawing.Size(260, 36);
             this.tbPassword.TabIndex = 275;
+            this.tbPassword.TextChanged += new System.EventHandler(this.tbPassword_TextChanged);
             // 
             // lblID
             // 
@@ -245,9 +246,9 @@
             this.lblID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
             this.lblID.Location = new System.Drawing.Point(441, 99);
             this.lblID.Name = "lblID";
-            this.lblID.Size = new System.Drawing.Size(74, 49);
+            this.lblID.Size = new System.Drawing.Size(100, 49);
             this.lblID.TabIndex = 267;
-            this.lblID.Text = "????";
+            this.lblID.Text = "??????";
             // 
             // tbUsername
             // 
@@ -255,7 +256,7 @@
             this.tbUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbUsername.Font = new System.Drawing.Font("Alexandria", 10F);
             this.tbUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.tbUsername.Location = new System.Drawing.Point(454, 223);
+            this.tbUsername.Location = new System.Drawing.Point(454, 216);
             this.tbUsername.Name = "tbUsername";
             this.tbUsername.Size = new System.Drawing.Size(260, 36);
             this.tbUsername.TabIndex = 274;
@@ -267,7 +268,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.label1.Location = new System.Drawing.Point(29, 444);
+            this.label1.Location = new System.Drawing.Point(29, 417);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(286, 49);
             this.label1.TabIndex = 273;
@@ -276,7 +277,7 @@
             // pictureBox3
             // 
             this.pictureBox3.Image = global::DVLD.Properties.Resources.key__3_1;
-            this.pictureBox3.Location = new System.Drawing.Point(354, 445);
+            this.pictureBox3.Location = new System.Drawing.Point(354, 418);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(66, 62);
             this.pictureBox3.TabIndex = 272;
@@ -298,7 +299,7 @@
             this.Controls.Add(this.slatePanel2);
             this.Controls.Add(this.slatePanel1);
             this.Name = "uctrlLoginInfo";
-            this.Size = new System.Drawing.Size(1559, 800);
+            this.Size = new System.Drawing.Size(1559, 706);
             this.slatePanel2.ResumeLayout(false);
             this.slatePanel2.PerformLayout();
             this.slatePanel1.ResumeLayout(false);
