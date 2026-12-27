@@ -64,7 +64,11 @@ namespace DVLD.PeopleForms_UserControls
 
             if (User.Save())
             {
-
+                MessageBox.Show(
+        $"User added successfully.\nUser ID: {User.UserID}\nPerson ID: {User.PersonID}",
+        "Add User",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Information);
                 AfterSuccessfullSave();
             }
             else

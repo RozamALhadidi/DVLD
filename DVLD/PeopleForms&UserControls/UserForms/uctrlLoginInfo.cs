@@ -19,12 +19,15 @@ namespace DVLD.PeopleForms_UserControls.UserForms
         {
             InitializeComponent();
         }
+
+
+        [DefaultValue((short)-1)]
         public short ID
         {
             get {
                 return (short.TryParse(lblID.Text, out short id)) ? id : (short)-1;
             }
-            set { lblID.Text = value.ToString(); }
+            set { lblID.Text = value ==-1? "New": value.ToString() ; }
 
         }
 
