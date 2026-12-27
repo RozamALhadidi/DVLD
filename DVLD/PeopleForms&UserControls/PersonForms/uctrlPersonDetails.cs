@@ -14,7 +14,6 @@ namespace DVLD.People
 {
     public partial class uctrlPersonDetails : UserControl
     {
-        public event Action OnCloseClicked;
         short _PersonID = -1;
         clsPerson Person;
         public uctrlPersonDetails()
@@ -29,18 +28,21 @@ namespace DVLD.People
             _GetPersonData(PersonID);
 
         }
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            OnCloseClicked?.Invoke();
-        }
+
 
         private void btnEditPerson_Click(object sender, EventArgs e)
         {
-            if (_PersonID == -1) return;
+            if (_PersonID == -1)
+            {
+                MessageBox.Show("Please select a person first.", "Edit Person", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             using (frmUpdatePersonDetails frm = new frmUpdatePersonDetails(_PersonID))
             {
                 frm.ShowDialog();
             }
+
             _GetPersonData(_PersonID);
         }
         private void _GetPersonData(short PersonID)
@@ -49,7 +51,7 @@ namespace DVLD.People
             if (Person == null)
             {
                 _PersonID = -1;
-                MessageBox.Show($"No Person with ID = {PersonID}", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"No Person with ID {PersonID}", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             _PersonID = Person.PersonID;
@@ -74,6 +76,10 @@ namespace DVLD.People
             Image coloredDefault = AppTheme.ChangeIconColor(defaultImg, ColorTranslator.FromHtml("#64748B"));
             Image finalResizedImage = SlatePictureBox.ResizeImage(coloredDefault, 100, 100);
             pbPerson.LoadImageSafe(Person.ImagePath, finalResizedImage);
+        }
+        public void DisableEditing()
+        {
+            btnEditPerson.Enabled = false;
         }
     }
 }

@@ -28,8 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.crownLabel19 = new ReaLTaiizor.Controls.CrownLabel();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.crownLabel1 = new System.Windows.Forms.Label();
             this.OuterPanel = new System.Windows.Forms.Panel();
             this.panel2 = new ReaLTaiizor.Controls.Panel();
             this.lblCountry = new System.Windows.Forms.Label();
@@ -59,10 +58,8 @@
             this.crownLabel4 = new System.Windows.Forms.Label();
             this.crownLabel3 = new System.Windows.Forms.Label();
             this.crownLabel2 = new System.Windows.Forms.Label();
-            this.crownLabel1 = new System.Windows.Forms.Label();
             this.slatePanel1 = new SlatePanel();
             this.crownLabel9 = new ReaLTaiizor.Controls.CrownLabel();
-            this.btnClose = new DVLD.SlateDarkButton();
             this.btnEditPerson = new DVLD.SlateDarkButton();
             this.pbPerson = new DVLD.SlatePictureBox();
             this.OuterPanel.SuspendLayout();
@@ -80,39 +77,29 @@
             ((System.ComponentModel.ISupportInitialize)(this.pbPerson)).BeginInit();
             this.SuspendLayout();
             // 
-            // crownLabel19
+            // crownLabel1
             // 
-            this.crownLabel19.AutoSize = true;
-            this.crownLabel19.Font = new System.Drawing.Font("Alexandria ExtraBold", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.crownLabel19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
-            this.crownLabel19.Location = new System.Drawing.Point(593, 56);
-            this.crownLabel19.Name = "crownLabel19";
-            this.crownLabel19.Size = new System.Drawing.Size(475, 97);
-            this.crownLabel19.TabIndex = 46;
-            this.crownLabel19.Text = "Person Details:";
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
-            this.panel1.Font = new System.Drawing.Font("Tahoma", 2.142857F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panel1.Location = new System.Drawing.Point(627, 143);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(400, 10);
-            this.panel1.TabIndex = 47;
+            this.crownLabel1.AutoSize = true;
+            this.crownLabel1.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.crownLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            this.crownLabel1.Location = new System.Drawing.Point(49, 91);
+            this.crownLabel1.Name = "crownLabel1";
+            this.crownLabel1.Size = new System.Drawing.Size(114, 49);
+            this.crownLabel1.TabIndex = 210;
+            this.crownLabel1.Text = "Name:";
             // 
             // OuterPanel
             // 
             this.OuterPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
             this.OuterPanel.Controls.Add(this.panel2);
-            this.OuterPanel.Location = new System.Drawing.Point(56, 265);
+            this.OuterPanel.Location = new System.Drawing.Point(57, 103);
             this.OuterPanel.Name = "OuterPanel";
-            this.OuterPanel.Size = new System.Drawing.Size(1576, 657);
+            this.OuterPanel.Size = new System.Drawing.Size(1576, 604);
             this.OuterPanel.TabIndex = 199;
             // 
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.panel2.Controls.Add(this.btnClose);
             this.panel2.Controls.Add(this.btnEditPerson);
             this.panel2.Controls.Add(this.lblCountry);
             this.panel2.Controls.Add(this.lblDateofBirth);
@@ -146,7 +133,7 @@
             this.panel2.Location = new System.Drawing.Point(3, 3);
             this.panel2.Name = "panel2";
             this.panel2.Padding = new System.Windows.Forms.Padding(5);
-            this.panel2.Size = new System.Drawing.Size(1570, 651);
+            this.panel2.Size = new System.Drawing.Size(1570, 596);
             this.panel2.SmoothingType = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             this.panel2.TabIndex = 58;
             this.panel2.Text = "panel2";
@@ -156,7 +143,7 @@
             this.lblCountry.AutoSize = true;
             this.lblCountry.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCountry.ForeColor = System.Drawing.Color.White;
-            this.lblCountry.Location = new System.Drawing.Point(1024, 457);
+            this.lblCountry.Location = new System.Drawing.Point(1024, 469);
             this.lblCountry.Name = "lblCountry";
             this.lblCountry.Size = new System.Drawing.Size(74, 49);
             this.lblCountry.TabIndex = 239;
@@ -167,7 +154,7 @@
             this.lblDateofBirth.AutoSize = true;
             this.lblDateofBirth.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDateofBirth.ForeColor = System.Drawing.Color.White;
-            this.lblDateofBirth.Location = new System.Drawing.Point(1024, 355);
+            this.lblDateofBirth.Location = new System.Drawing.Point(1024, 367);
             this.lblDateofBirth.Name = "lblDateofBirth";
             this.lblDateofBirth.Size = new System.Drawing.Size(74, 49);
             this.lblDateofBirth.TabIndex = 238;
@@ -178,7 +165,7 @@
             this.lblPhone.AutoSize = true;
             this.lblPhone.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhone.ForeColor = System.Drawing.Color.White;
-            this.lblPhone.Location = new System.Drawing.Point(1024, 259);
+            this.lblPhone.Location = new System.Drawing.Point(1024, 271);
             this.lblPhone.Name = "lblPhone";
             this.lblPhone.Size = new System.Drawing.Size(74, 49);
             this.lblPhone.TabIndex = 237;
@@ -284,7 +271,7 @@
             // pictureBox5
             // 
             this.pictureBox5.Image = global::DVLD.Properties.Resources.card__2_;
-            this.pictureBox5.Location = new System.Drawing.Point(266, 271);
+            this.pictureBox5.Location = new System.Drawing.Point(266, 284);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(66, 62);
             this.pictureBox5.TabIndex = 209;
@@ -302,7 +289,7 @@
             // pictureBox9
             // 
             this.pictureBox9.Image = global::DVLD.Properties.Resources.globe;
-            this.pictureBox9.Location = new System.Drawing.Point(957, 457);
+            this.pictureBox9.Location = new System.Drawing.Point(957, 469);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(50, 49);
             this.pictureBox9.TabIndex = 223;
@@ -311,7 +298,7 @@
             // pbPhone
             // 
             this.pbPhone.Image = global::DVLD.Properties.Resources.circle_phone_flip;
-            this.pbPhone.Location = new System.Drawing.Point(951, 257);
+            this.pbPhone.Location = new System.Drawing.Point(951, 269);
             this.pbPhone.Name = "pbPhone";
             this.pbPhone.Size = new System.Drawing.Size(56, 51);
             this.pbPhone.TabIndex = 222;
@@ -338,7 +325,7 @@
             // pictureBox3
             // 
             this.pictureBox3.Image = global::DVLD.Properties.Resources.calendar;
-            this.pictureBox3.Location = new System.Drawing.Point(957, 351);
+            this.pictureBox3.Location = new System.Drawing.Point(957, 363);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(50, 53);
             this.pictureBox3.TabIndex = 219;
@@ -358,7 +345,7 @@
             this.crownLabel8.AutoSize = true;
             this.crownLabel8.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.crownLabel8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.crownLabel8.Location = new System.Drawing.Point(806, 457);
+            this.crownLabel8.Location = new System.Drawing.Point(806, 469);
             this.crownLabel8.Name = "crownLabel8";
             this.crownLabel8.Size = new System.Drawing.Size(145, 49);
             this.crownLabel8.TabIndex = 217;
@@ -369,7 +356,7 @@
             this.crownLabel7.AutoSize = true;
             this.crownLabel7.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.crownLabel7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.crownLabel7.Location = new System.Drawing.Point(830, 259);
+            this.crownLabel7.Location = new System.Drawing.Point(830, 271);
             this.crownLabel7.Name = "crownLabel7";
             this.crownLabel7.Size = new System.Drawing.Size(121, 49);
             this.crownLabel7.TabIndex = 216;
@@ -380,7 +367,7 @@
             this.crownLabel6.AutoSize = true;
             this.crownLabel6.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.crownLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.crownLabel6.Location = new System.Drawing.Point(733, 355);
+            this.crownLabel6.Location = new System.Drawing.Point(733, 367);
             this.crownLabel6.Name = "crownLabel6";
             this.crownLabel6.Size = new System.Drawing.Size(218, 49);
             this.crownLabel6.TabIndex = 215;
@@ -430,24 +417,13 @@
             this.crownLabel2.TabIndex = 211;
             this.crownLabel2.Text = "National No:";
             // 
-            // crownLabel1
-            // 
-            this.crownLabel1.AutoSize = true;
-            this.crownLabel1.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.crownLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.crownLabel1.Location = new System.Drawing.Point(49, 91);
-            this.crownLabel1.Name = "crownLabel1";
-            this.crownLabel1.Size = new System.Drawing.Size(114, 49);
-            this.crownLabel1.TabIndex = 210;
-            this.crownLabel1.Text = "Name:";
-            // 
             // slatePanel1
             // 
             this.slatePanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.slatePanel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
             this.slatePanel1.BorderThickness = 3;
             this.slatePanel1.Controls.Add(this.crownLabel9);
-            this.slatePanel1.Location = new System.Drawing.Point(109, 233);
+            this.slatePanel1.Location = new System.Drawing.Point(110, 71);
             this.slatePanel1.Name = "slatePanel1";
             this.slatePanel1.Size = new System.Drawing.Size(333, 88);
             this.slatePanel1.TabIndex = 200;
@@ -463,23 +439,6 @@
             this.crownLabel9.TabIndex = 201;
             this.crownLabel9.Text = "Person Details:";
             // 
-            // btnClose
-            // 
-            this.btnClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClose.FlatAppearance.BorderSize = 0;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = new System.Drawing.Font("Alexandria", 11F, System.Drawing.FontStyle.Bold);
-            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.btnClose.Image = global::DVLD.Properties.Resources.cross_circle__4_;
-            this.btnClose.Location = new System.Drawing.Point(568, 578);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(476, 46);
-            this.btnClose.TabIndex = 241;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = false;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
             // btnEditPerson
             // 
             this.btnEditPerson.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
@@ -489,7 +448,7 @@
             this.btnEditPerson.Font = new System.Drawing.Font("Alexandria", 11F, System.Drawing.FontStyle.Bold);
             this.btnEditPerson.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.btnEditPerson.Image = global::DVLD.Properties.Resources.user_pen__1_;
-            this.btnEditPerson.Location = new System.Drawing.Point(1271, 436);
+            this.btnEditPerson.Location = new System.Drawing.Point(1271, 408);
             this.btnEditPerson.Name = "btnEditPerson";
             this.btnEditPerson.Size = new System.Drawing.Size(258, 110);
             this.btnEditPerson.TabIndex = 240;
@@ -516,10 +475,8 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.Controls.Add(this.slatePanel1);
             this.Controls.Add(this.OuterPanel);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.crownLabel19);
             this.Name = "uctrlPersonDetails";
-            this.Size = new System.Drawing.Size(1754, 941);
+            this.Size = new System.Drawing.Size(1710, 757);
             this.OuterPanel.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
@@ -536,17 +493,42 @@
             this.slatePanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbPerson)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
-        private ReaLTaiizor.Controls.CrownLabel crownLabel19;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel OuterPanel;
-        private ReaLTaiizor.Controls.Panel panel2;
         private SlateRadioButton rbMale;
         private SlateRadioButton rbFemale;
+        private System.Windows.Forms.Label crownLabel1;
+        private SlateTextBox txtLName;
+        private SlateTextBox txtTName;
+        private SlateTextBox txtSName;
+        private SlateDarkButton btnChangeImg;
+        private SlateComboBox cbCountries;
+        private SlateDateTimePicker dtpDateOfBirth;
+        private SlateTextBox txtPhone;
+        private SlateTextBox txtAddress;
+        private SlateTextBox txtEmail;
+        private SlateTextBox txtNationalNo;
+        private SlateTextBox txtFname;
+        private ReaLTaiizor.Controls.CrownLabel crownLabel9;
+        private SlatePanel slatePanel1;
+        private System.Windows.Forms.Panel OuterPanel;
+        private ReaLTaiizor.Controls.Panel panel2;
+        private SlateDarkButton btnEditPerson;
+        private System.Windows.Forms.Label lblCountry;
+        private System.Windows.Forms.Label lblDateofBirth;
+        private System.Windows.Forms.Label lblPhone;
+        private System.Windows.Forms.Label lblAddress;
+        private System.Windows.Forms.Label lblGender;
+        private System.Windows.Forms.Label lblEmail;
+        private System.Windows.Forms.Label lblNatioN;
+        private System.Windows.Forms.Label lblFullName;
+        private System.Windows.Forms.Label lblID;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private SlatePictureBox pbPerson;
+        private System.Windows.Forms.Label crownLabel17;
         private System.Windows.Forms.PictureBox pictureBox5;
         private System.Windows.Forms.PictureBox pictureBox11;
         private System.Windows.Forms.PictureBox pictureBox9;
@@ -562,34 +544,5 @@
         private System.Windows.Forms.Label crownLabel4;
         private System.Windows.Forms.Label crownLabel3;
         private System.Windows.Forms.Label crownLabel2;
-        private System.Windows.Forms.Label crownLabel1;
-        private SlateTextBox txtLName;
-        private SlateTextBox txtTName;
-        private SlateTextBox txtSName;
-        private SlateDarkButton btnChangeImg;
-        private SlateComboBox cbCountries;
-        private SlateDateTimePicker dtpDateOfBirth;
-        private SlateTextBox txtPhone;
-        private SlateTextBox txtAddress;
-        private SlateTextBox txtEmail;
-        private SlateTextBox txtNationalNo;
-        private SlateTextBox txtFname;
-        private SlatePictureBox pbPerson;
-        private SlatePanel slatePanel1;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label lblCountry;
-        private System.Windows.Forms.Label lblDateofBirth;
-        private System.Windows.Forms.Label lblPhone;
-        private System.Windows.Forms.Label lblAddress;
-        private System.Windows.Forms.Label lblGender;
-        private System.Windows.Forms.Label lblEmail;
-        private System.Windows.Forms.Label lblNatioN;
-        private System.Windows.Forms.Label lblFullName;
-        private System.Windows.Forms.Label lblID;
-        private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.Label crownLabel17;
-        private SlateDarkButton btnEditPerson;
-        private ReaLTaiizor.Controls.CrownLabel crownLabel9;
-        private SlateDarkButton btnClose;
     }
 }

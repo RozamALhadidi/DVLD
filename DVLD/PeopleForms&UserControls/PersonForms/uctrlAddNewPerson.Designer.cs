@@ -499,6 +499,7 @@
             this.btnClose.Font = new System.Drawing.Font("Alexandria", 11F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.White;
             this.btnClose.Image = global::DVLD.Properties.Resources.cross_circle__4_;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnClose.Location = new System.Drawing.Point(370, 531);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(220, 48);
@@ -515,6 +516,7 @@
             this.btnSave.Font = new System.Drawing.Font("Alexandria", 11F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
             this.btnSave.Image = global::DVLD.Properties.Resources.disk__1_;
+            this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSave.Location = new System.Drawing.Point(912, 531);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(220, 48);
@@ -545,6 +547,7 @@
             this.btnRemoveImg.Font = new System.Drawing.Font("Alexandria", 8.142858F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemoveImg.ForeColor = System.Drawing.Color.White;
             this.btnRemoveImg.Image = global::DVLD.Properties.Resources.image_slash;
+            this.btnRemoveImg.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRemoveImg.Location = new System.Drawing.Point(1224, 514);
             this.btnRemoveImg.Name = "btnRemoveImg";
             this.btnRemoveImg.Size = new System.Drawing.Size(255, 65);
@@ -561,6 +564,7 @@
             this.btnChangeImg.Font = new System.Drawing.Font("Alexandria", 8.142858F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnChangeImg.ForeColor = System.Drawing.Color.White;
             this.btnChangeImg.Image = global::DVLD.Properties.Resources.add_image;
+            this.btnChangeImg.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnChangeImg.Location = new System.Drawing.Point(1224, 440);
             this.btnChangeImg.Name = "btnChangeImg";
             this.btnChangeImg.Size = new System.Drawing.Size(255, 65);

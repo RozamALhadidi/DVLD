@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DVLD_BusinessLayers
@@ -22,7 +23,10 @@ namespace DVLD_BusinessLayers
         private enMode _Mode;
 
 
-        public clsPerson PersonInfo { get; private set; }
+        public clsPerson PersonInfo { get;  set; }
+        public clsUser() { 
+            this._Mode = enMode.AddNew;
+        }
         public clsUser(short userID, short personID, string userName, string password, enIsActiveOrNot status)
         {
             this.UserID = userID;
@@ -30,7 +34,8 @@ namespace DVLD_BusinessLayers
             this.Username = userName;
             this.Password = password;
             this.status = status;
-            this._Mode = enMode.AddNew;
+            this.IsActive = status == enIsActiveOrNot.Active;
+            this._Mode = enMode.Update;
 
             this.PersonInfo = clsPerson.GetPersonByID(personID);
         }
@@ -40,7 +45,7 @@ namespace DVLD_BusinessLayers
             string username = "", password = "";
             short personid = -1;
             bool isactive = false;
-            if (clsUserDataAccess.GetUserById(ID, ref personid, ref password, ref username, ref isactive))
+            if (clsUserDataAccess.GetUserById(ID, ref personid, ref username, ref password, ref isactive))
             {
                 enIsActiveOrNot status = isactive ? enIsActiveOrNot.Active : enIsActiveOrNot.NotActive;
                 return new clsUser(ID, personid, username, password, status);
@@ -67,7 +72,14 @@ namespace DVLD_BusinessLayers
         {
             return (clsUserDataAccess.GetAllUsers());
         }
-
+        public static bool IsUserNameTaken(string username)
+        {
+            return (clsUserDataAccess.IsUserNameTaken(username));
+        }
+        public static bool IsPersonHasUser(short  personid)
+        {
+            return (clsUserDataAccess.IsPersonHasUser(personid));
+        }
         public bool Save()
         {
             switch (this._Mode)

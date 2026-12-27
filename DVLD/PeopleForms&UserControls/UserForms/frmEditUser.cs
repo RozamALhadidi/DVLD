@@ -15,6 +15,8 @@ namespace DVLD.PeopleForms_UserControls
         public frmEditUser(short id)
         {
             InitializeComponent();
+            this.Size = AppTheme.MedForms;
+
         }
     }
 }

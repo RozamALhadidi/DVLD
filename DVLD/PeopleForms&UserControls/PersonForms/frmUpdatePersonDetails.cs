@@ -19,9 +19,10 @@ namespace DVLD.People
             InitializeComponent();
             this.Size = AppTheme.UserFormsSize;
             uctrlUpdatePerson1.OnCloseClicked += () => this.Close();
+            
 
-           
-           
+
+
             uctrlUpdatePerson1.LoadData(PersonID);
            
 

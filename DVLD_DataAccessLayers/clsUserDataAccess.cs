@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,7 +52,7 @@ namespace DVLD_DataAccessLayers
         {
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"inster into Users (PersonID,UserName,Password,IsActive)
+            string query = @"Insert into Users (PersonID,UserName,Password,IsActive)
                     values(@PersonID,@UserName,@Password,@IsActive)
                     select scope_identity()";
 
@@ -85,9 +86,12 @@ namespace DVLD_DataAccessLayers
             short AffectedRows = 0;
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"update  Users 
-                    set @PersonID=PersonID, @UserName=UserName,@Password=Password,@IsActive=IsActive
-                        where @UserID=UserID";
+            string query = @"UPDATE Users
+                 SET PersonID = @PersonID,
+                     UserName = @UserName,
+                     Password = @Password,
+                     IsActive = @IsActive
+                 WHERE UserID = @UserID";
 
             SqlCommand cmd = new SqlCommand(query,con );
 
@@ -145,16 +149,19 @@ namespace DVLD_DataAccessLayers
         {
             DataTable dt = new DataTable();
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
-            string query = "select UserID,PersonID,UserName,IsActive from Users";
+            string query = "select Users.UserID,Users.PersonID,FullName=People.FirstName + ' '" +
+                "+ People.SecondName + ' ' + ISNULL(People.ThirdName + ' ','') +People.LastName," +
+                "Users.UserName , Users.IsActive from Users INNER JOIN People " +
+                "ON Users.PersonID= People.PersonID";   
 
             SqlCommand cmd = new SqlCommand(query, con);
             try
             {
                 con.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
-                if(reader.Read())
+                if(reader.HasRows)
                 {
-                    dt .Load( reader);
+                    dt.Load( reader);
                 }
             }
             catch(Exception ex)
@@ -166,6 +173,58 @@ namespace DVLD_DataAccessLayers
                 con.Close();
             }
             return dt;
+        }
+        public static bool IsUserNameTaken(string Username)
+        {
+            bool isTaken = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "select 1 from Users where Username= @Username";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@Username", Username);
+
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                isTaken = (obj != null);   
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+            return isTaken;
+       
+    }
+        public static bool IsPersonHasUser(short PersonID)
+        {
+            bool HasPerson = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            string query = "select 1 from Users where PersonID= @PersonID";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@PersonID", PersonID);
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                HasPerson = (obj != null);
+            }
+            catch(Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+            }
+            return HasPerson;
         }
 
 

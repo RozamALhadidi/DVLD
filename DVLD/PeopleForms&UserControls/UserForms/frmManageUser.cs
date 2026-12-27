@@ -23,17 +23,39 @@ namespace DVLD.PeopleForms_UserControls
         private void frmManageUser_Load(object sender, EventArgs e)
         {
             RefreshData();
-         
-
+            EditDataGridViewShape();
         }
         private void ChangeDataGridViewHeadersName()
         {
             dgvUsers.Columns["PersonID"].HeaderText = "Person ID";
             dgvUsers.Columns["UserID"].HeaderText = "User ID";
-            dgvUsers.Columns["UserName"].HeaderText = "User gName";
+            dgvUsers.Columns["FullName"].HeaderText = "Full Name";
+            dgvUsers.Columns["UserName"].HeaderText = "User Name";
             dgvUsers.Columns["IsActive"].HeaderText = "Is Active";
         }
-           
+        private void EditDataGridViewShape()
+        {
+            if (dgvUsers.Columns.Contains("PersonID"))
+            {
+                dgvUsers.Columns["PersonID"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                dgvUsers.Columns["PersonID"].Width = 100;
+            }
+            if (dgvUsers.Columns.Contains("UserID"))
+            {
+                dgvUsers.Columns["UserID"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                dgvUsers.Columns["UserID"].Width = 100;
+            }
+            if (dgvUsers.Columns.Contains("IsActive"))
+            {
+                dgvUsers.Columns["IsActive"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                dgvUsers.Columns["IsActive"].Width = 100;
+            }
+            if (dgvUsers.Columns.Contains("UserName"))
+            {
+                dgvUsers.Columns["UserName"].AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                dgvUsers.Columns["UserName"].Width = 200;
+            }
+        }
         private void PreparFilter()
         {
             cbFilter.Items.Clear();
