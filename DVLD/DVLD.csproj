@@ -118,6 +118,12 @@
     <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.Designer.cs">
       <DependentUpon>uctrlAddNewPerson.cs</DependentUpon>
     </Compile>
+    <Compile Include="PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.Designer.cs">
+      <DependentUpon>uctrlLoginInfo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -194,6 +200,9 @@
     <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmAddUser.resx">
       <DependentUpon>frmAddUser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmEditUser.resx">
+      <DependentUpon>frmEditUser.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmManageUser.resx">
       <DependentUpon>frmManageUser.cs</DependentUpon>
     </EmbeddedResource>
@@ -211,6 +220,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.resx">
       <DependentUpon>uctrlUpdatePerson.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.resx">
+      <DependentUpon>uctrlLoginInfo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

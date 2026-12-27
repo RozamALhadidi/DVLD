@@ -25,7 +25,7 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
             frmAddNewPerson frm = new frmAddNewPerson();
             frm.GetID += OnPersonAdded_GetID;
             frm.ShowDialog();
-            GetID.Invoke(_PersonID);
+            GetID?.Invoke(_PersonID);
             frm.GetID -= OnPersonAdded_GetID;
         }
 
@@ -45,7 +45,7 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
             if (cbFilter.SelectedItem?.ToString() == "Person ID")
             {
                 _PersonID = short.TryParse(txtFilter.Text.Trim(), out short id) ? id : (short)-1;
-                GetID.Invoke(_PersonID);
+                GetID?.Invoke(_PersonID);
             }
             else if (cbFilter.SelectedItem?.ToString() == "Nationality NO")
             {

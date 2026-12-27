@@ -28,15 +28,21 @@ namespace DVLD.People
             _GetPersonData(PersonID);
 
         }
-      
+
 
         private void btnEditPerson_Click(object sender, EventArgs e)
         {
-            if (_PersonID == -1) return;
+            if (_PersonID == -1)
+            {
+                MessageBox.Show("Please select a person first.", "Edit Person", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             using (frmUpdatePersonDetails frm = new frmUpdatePersonDetails(_PersonID))
             {
                 frm.ShowDialog();
             }
+
             _GetPersonData(_PersonID);
         }
         private void _GetPersonData(short PersonID)

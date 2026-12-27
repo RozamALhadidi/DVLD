@@ -32,7 +32,7 @@ namespace DVLD.PeopleForms_UserControls
         }
         private bool CheckBeforeSave()
         {
-            string username = tbUsername.Text.Trim();
+            string username = uctrlLoginInfo1.UserName;
 
             if (string.IsNullOrEmpty(username))
             {
@@ -52,7 +52,7 @@ namespace DVLD.PeopleForms_UserControls
                 return false;
             }
 
-            if (string.IsNullOrEmpty(tbPassword.Text) || string.IsNullOrEmpty(tbConfirmPassword.Text))
+            if (string.IsNullOrEmpty(uctrlLoginInfo1.Password) || string.IsNullOrEmpty(uctrlLoginInfo1..Text))
             {
                 MessageBox.Show("Please enter and confirm the password.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -86,16 +86,16 @@ namespace DVLD.PeopleForms_UserControls
         }
         private void btnSave_Click(object sender, System.EventArgs e)
         {
-           if( !CheckBeforeSave())
+            if (!CheckBeforeSave())
             {
-                return;   
+                return;
             }
 
-            User.Username = tbUsername.Text;
-            User.Password = tbPassword.Text;
+            User.Username = uctrlLoginInfo1.UserName;
+            User.Password = uctrlLoginInfo1.Password;
             User.PersonInfo = clsPerson.GetPersonByID(User.PersonID);
             User.IsActive = chkbIsActive.Checked ? true : false;
-      
+
             if (User.Save())
             {
 
@@ -110,9 +110,9 @@ namespace DVLD.PeopleForms_UserControls
         }
         private void GetUserID(short ID)
         {
-            if(ID>0)
+            if (ID > 0)
             {
-            User.PersonID =ID ;
+                User.PersonID = ID;
             }
         }
         private void AfterSuccessfullSave()
@@ -128,7 +128,7 @@ namespace DVLD.PeopleForms_UserControls
         }
         private void tbUsername_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if(char.IsWhiteSpace(e.KeyChar))
+            if (e.KeyChar == ' ')
             {
                 e.Handled = true;
             }
@@ -152,12 +152,12 @@ namespace DVLD.PeopleForms_UserControls
        $"{(HasANumber ? "✓" : "○")} Must Have One Number At Least\n" +
        $"{(HasASymbol ? "✓" : "○")} Must Have One Symbol or Space At Least";
 
-          
+
             lblPasswordRules.ForeColor = IsPasswordValid(password) ? Color.LightGreen : Color.Orange;
         }
         private bool IsPasswordConfirmed()
         {
-            return( tbConfirmPassword.Text == tbPassword.Text);
+            //    return( tbConfirmPassword.Text == tbPassword.Text);
 
         }
 
@@ -165,10 +165,10 @@ namespace DVLD.PeopleForms_UserControls
         {
 
             errorConfirmPasswordProvider.SetError(
-                tbConfirmPassword,
-                IsPasswordConfirmed() ? "" : "Confirm Password Is Not Match!");
+              tbConfirmPassword,
+          IsPasswordConfirmed() ? "" : "Confirm Password Is Not Match!");
 
-            
+
         }
 
         private void tbUsername_Validating(object sender, System.ComponentModel.CancelEventArgs e)
