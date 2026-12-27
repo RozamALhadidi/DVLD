@@ -37,11 +37,11 @@
             this.uctrlPersonDetailsWithFilter1 = new DVLD.PeopleForms_UserControls.PersonForms.uctrlPersonDetailsWithFilter();
             this.tpLoginInfo = new System.Windows.Forms.TabPage();
             this.btnPrevious = new DVLD.SlateDarkButton();
+            this.uctrlLoginInfo1 = new DVLD.PeopleForms_UserControls.UserForms.uctrlLoginInfo();
             this.btnClose = new DVLD.SlateDarkButton();
             this.btnSave = new DVLD.SlateDarkButton();
             this.errorUserNameProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.errorConfirmPasswordProvider = new System.Windows.Forms.ErrorProvider(this.components);
-            this.uctrlLoginInfo1 = new DVLD.PeopleForms_UserControls.UserForms.uctrlLoginInfo();
             this.stcPersonInfo.SuspendLayout();
             this.tpPersonalInfo.SuspendLayout();
             this.tpLoginInfo.SuspendLayout();
@@ -130,8 +130,8 @@
             // tpLoginInfo
             // 
             this.tpLoginInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.tpLoginInfo.Controls.Add(this.uctrlLoginInfo1);
             this.tpLoginInfo.Controls.Add(this.btnPrevious);
+            this.tpLoginInfo.Controls.Add(this.uctrlLoginInfo1);
             this.tpLoginInfo.ForeColor = System.Drawing.Color.White;
             this.tpLoginInfo.Location = new System.Drawing.Point(4, 38);
             this.tpLoginInfo.Name = "tpLoginInfo";
@@ -156,6 +156,19 @@
             this.btnPrevious.Text = "Previous";
             this.btnPrevious.UseVisualStyleBackColor = false;
             this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
+            // 
+            // uctrlLoginInfo1
+            // 
+            this.uctrlLoginInfo1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.uctrlLoginInfo1.ConfirmPassword = "";
+            this.uctrlLoginInfo1.ID = ((short)(-1));
+            this.uctrlLoginInfo1.IsActive = false;
+            this.uctrlLoginInfo1.Location = new System.Drawing.Point(64, 60);
+            this.uctrlLoginInfo1.Name = "uctrlLoginInfo1";
+            this.uctrlLoginInfo1.Password = "";
+            this.uctrlLoginInfo1.Size = new System.Drawing.Size(1612, 795);
+            this.uctrlLoginInfo1.TabIndex = 207;
+            this.uctrlLoginInfo1.UserName = "";
             // 
             // btnClose
             // 
@@ -198,14 +211,6 @@
             // errorConfirmPasswordProvider
             // 
             this.errorConfirmPasswordProvider.ContainerControl = this;
-            // 
-            // uctrlLoginInfo1
-            // 
-            this.uctrlLoginInfo1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.uctrlLoginInfo1.Location = new System.Drawing.Point(41, 55);
-            this.uctrlLoginInfo1.Name = "uctrlLoginInfo1";
-            this.uctrlLoginInfo1.Size = new System.Drawing.Size(1612, 797);
-            this.uctrlLoginInfo1.TabIndex = 207;
             // 
             // frmAddUser
             // 

@@ -19,12 +19,15 @@ namespace DVLD.PeopleForms_UserControls.UserForms
         {
             InitializeComponent();
         }
+
+
+        [DefaultValue((short)-1)]
         public short ID
         {
             get {
-                return (short.TryParse(lblID.Text, out short  id)) ? id : (short)-1;
+                return (short.TryParse(lblID.Text, out short id)) ? id : (short)-1;
             }
-            set { lblID.Text = value.ToString(); }
+            set { lblID.Text = value ==-1? "New": value.ToString() ; }
 
         }
 
@@ -58,7 +61,7 @@ namespace DVLD.PeopleForms_UserControls.UserForms
             tbUsername.Enabled = false;
             tbPassword.Enabled = false;
             tbConfirmPassword.Enabled = false;
-            
+
         }
         private void tbUsername_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
@@ -82,7 +85,7 @@ namespace DVLD.PeopleForms_UserControls.UserForms
         }
         private bool IsPasswordConfirmed()
         {
-              return( tbConfirmPassword.Text == tbPassword.Text);
+            return (tbConfirmPassword.Text == tbPassword.Text);
 
         }
         private void tbConfirmPassword_Validating(object sender, System.ComponentModel.CancelEventArgs e)
@@ -110,10 +113,10 @@ namespace DVLD.PeopleForms_UserControls.UserForms
 
             lblPasswordRules.ForeColor = IsPasswordValid(password) ? Color.LightGreen : Color.Orange;
         }
-    }
-    private bool CheckBeforeSave()
+    
+    public bool CheckBeforeSave()
         {
-            string username = uctrlLoginInfo1.UserName;
+            string username = UserName;
 
             if (string.IsNullOrEmpty(username))
             {
@@ -133,13 +136,13 @@ namespace DVLD.PeopleForms_UserControls.UserForms
                 return false;
             }
 
-            if (string.IsNullOrEmpty(uctrlLoginInfo1.Password) || string.IsNullOrEmpty(uctrlLoginInfo1.ConfirmPassword))
+            if (string.IsNullOrEmpty(tbPassword.Text) || string.IsNullOrEmpty(tbConfirmPassword.Text))
             {
                 MessageBox.Show("Please enter and confirm the password.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
-            if (!IsPasswordValid(uctrlLoginInfo1.Password))
+            if (!IsPasswordValid(tbPassword.Text))
             {
                 MessageBox.Show("Password must be at least 8 characters and include a number and a symbol.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -151,18 +154,8 @@ namespace DVLD.PeopleForms_UserControls.UserForms
                 return false;
             }
 
-            if (User.PersonID <= 0)
-            {
-                MessageBox.Show("Please select a person first.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
-
-            if (clsUser.IsPersonHasUser(User.PersonID))
-            {
-                MessageBox.Show("This person already has a user account.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
 
             return true;
+            }
         }
     }

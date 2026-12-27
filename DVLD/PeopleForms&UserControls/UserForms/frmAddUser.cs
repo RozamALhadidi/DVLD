@@ -32,43 +32,9 @@ namespace DVLD.PeopleForms_UserControls
         }
         private bool CheckBeforeSave()
         {
-            string username = uctrlLoginInfo1.UserName;
 
-            if (string.IsNullOrEmpty(username))
-            {
-                MessageBox.Show("Please enter a user name.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
-
-            if (username.Length < 8)
-            {
-                MessageBox.Show("User name must be at least 8 characters long.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
-
-            if (clsUser.IsUserNameTaken(username))
-            {
-                MessageBox.Show("This user name is already taken. Please choose another one.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            if (string.IsNullOrEmpty(uctrlLoginInfo1.Password) || string.IsNullOrEmpty(uctrlLoginInfo1..Text))
-            {
-                MessageBox.Show("Please enter and confirm the password.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
-
-            if (!IsPasswordValid(tbPassword.Text))
-            {
-                MessageBox.Show("Password must be at least 8 characters and include a number and a symbol.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
-
-            if (!IsPasswordConfirmed())
-            {
-                MessageBox.Show("Password and confirmation password do not match.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
+            if (!uctrlLoginInfo1.CheckBeforeSave())
+                return false; 
 
             if (User.PersonID <= 0)
             {
@@ -94,11 +60,15 @@ namespace DVLD.PeopleForms_UserControls
             User.Username = uctrlLoginInfo1.UserName;
             User.Password = uctrlLoginInfo1.Password;
             User.PersonInfo = clsPerson.GetPersonByID(User.PersonID);
-            User.IsActive = chkbIsActive.Checked ? true : false;
+            User.IsActive = uctrlLoginInfo1.IsActive;
 
             if (User.Save())
             {
-
+                MessageBox.Show(
+        $"User added successfully.\nUser ID: {User.UserID}\nPerson ID: {User.PersonID}",
+        "Add User",
+        MessageBoxButtons.OK,
+        MessageBoxIcon.Information);
                 AfterSuccessfullSave();
             }
             else
@@ -117,67 +87,12 @@ namespace DVLD.PeopleForms_UserControls
         }
         private void AfterSuccessfullSave()
         {
-            lblID.Text = User.UserID.ToString();
-            chkbIsActive.Enable = false;
-            tbUsername.Enabled = false;
-            tbPassword.Enabled = false;
-            tbConfirmPassword.Enabled = false;
+            uctrlLoginInfo1.ID= User.UserID;
+            uctrlLoginInfo1.AfterSuccessfullSave();
             btnSave.Enabled = false;
             uctrlPersonDetailsWithFilter1.DisableControls();
             btnClose.Focus();
-        }
-        private void tbUsername_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (e.KeyChar == ' ')
-            {
-                e.Handled = true;
-            }
-        }
-        private bool IsPasswordValid(string password)
-        {
-            return password.Length >= 8
-                && password.Any(char.IsDigit)
-                && password.Any(c => !char.IsLetterOrDigit(c));
-        }
-        private void tbPassword_TextChanged(object sender, System.EventArgs e)
-        {
-            string password = tbPassword.Text;
-
-            bool isLongEnough = password.Length >= 8;
-            bool HasANumber = password.Any(char.IsDigit);
-            bool HasASymbol = password.Any(c => !char.IsLetterOrDigit(c));
-
-            lblPasswordRules.Text =
-       $"{(isLongEnough ? "✓" : "○")} Must Have 8 Letters At Least\n" +
-       $"{(HasANumber ? "✓" : "○")} Must Have One Number At Least\n" +
-       $"{(HasASymbol ? "✓" : "○")} Must Have One Symbol or Space At Least";
-
-
-            lblPasswordRules.ForeColor = IsPasswordValid(password) ? Color.LightGreen : Color.Orange;
-        }
-        private bool IsPasswordConfirmed()
-        {
-            //    return( tbConfirmPassword.Text == tbPassword.Text);
-
-        }
-
-        private void tbConfirmPassword_Validating(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-
-            errorConfirmPasswordProvider.SetError(
-              tbConfirmPassword,
-          IsPasswordConfirmed() ? "" : "Confirm Password Is Not Match!");
-
-
-        }
-
-        private void tbUsername_Validating(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            string username = tbUsername.Text;
-            bool islongenough = username.Length >= 8;
-
-            errorUserNameProvider.SetError(tbUsername, islongenough ? "" : "Username Must Be 8 Letters At Least!");
-        }
+        }   
 
         private void btnPrevious_Click(object sender, EventArgs e)
         {
