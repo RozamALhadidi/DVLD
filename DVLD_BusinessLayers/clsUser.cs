@@ -82,12 +82,12 @@ namespace DVLD_BusinessLayers
         }
         public bool Save()
         {
-            switch (this._Mode)
+            switch (_Mode)
             {
                 case enMode.AddNew:
-                    if (this.AddNewUser())
+                    if (AddNewUser())
                     {
-                        this._Mode = enMode.Update;
+                        _Mode = enMode.Update;
                         return true;
                     }
                     else return false;

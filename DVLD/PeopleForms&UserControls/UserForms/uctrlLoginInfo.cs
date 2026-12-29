@@ -15,6 +15,7 @@ namespace DVLD.PeopleForms_UserControls.UserForms
 {
     public partial class uctrlLoginInfo : UserControl
     {
+        clsUser User;
         public uctrlLoginInfo()
         {
             InitializeComponent();
@@ -53,6 +54,18 @@ namespace DVLD.PeopleForms_UserControls.UserForms
         {
             get { return chkbIsActive.Checked; }
             set { chkbIsActive.Checked = value; }
+        }
+        public void ShowUserDetails(short UserID)
+        {
+            User = clsUser.GetUserByID(UserID);
+            ID = User.UserID;
+            UserName = User.Username;
+            tbUsername.Enabled = false;
+            Password = User.Password;
+            ConfirmPassword = User.Password;
+            IsActive = User.IsActive;
+
+
         }
 
         public void AfterSuccessfullSave()
@@ -114,7 +127,7 @@ namespace DVLD.PeopleForms_UserControls.UserForms
             lblPasswordRules.ForeColor = IsPasswordValid(password) ? Color.LightGreen : Color.Orange;
         }
     
-    public bool CheckBeforeSave()
+    public bool CheckBeforeSave(bool AddNewUserMode=true)
         {
             string username = UserName;
 
@@ -130,7 +143,7 @@ namespace DVLD.PeopleForms_UserControls.UserForms
                 return false;
             }
 
-            if (clsUser.IsUserNameTaken(username))
+            if (clsUser.IsUserNameTaken(username) && AddNewUserMode)
             {
                 MessageBox.Show("This user name is already taken. Please choose another one.", "Add User", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
@@ -157,5 +170,11 @@ namespace DVLD.PeopleForms_UserControls.UserForms
 
             return true;
             }
+
+        public void DisableIsActive()
+        {
+            chkbIsActive.Enable = false;
         }
+        }
+
     }

@@ -12,6 +12,8 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
         short _PersonID = -1;
         string _NationalNo = "";
         public event Action<short> GetID;
+        public enum enMode { AddNew = 0, Update = 1 }
+        private enMode _Mode;
 
         public uctrlPersonDetailsWithFilter()
         {
@@ -19,7 +21,12 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
                 return;
         }
+        public void ApplyUpdateMode(enMode Mode,short id)
+        {
+            _Mode = Mode;
+            _PersonID = id;
 
+        }
         private void btnAddUser_Click(object sender, EventArgs e)
         {
             frmAddNewPerson frm = new frmAddNewPerson();
@@ -78,6 +85,20 @@ namespace DVLD.PeopleForms_UserControls.PersonForms
             cbFilter.Items.Add("Person ID");
             cbFilter.Items.Add("Nationality NO");
             cbFilter.SelectedIndex = 0;
+
+            if(_Mode==enMode.Update)
+            {
+
+                 cbFilter.SelectedItem = 0;
+                txtFilter.Text = _PersonID.ToString();
+
+                txtFilter.Enabled = false;
+                btnAddUser.Enabled = false;
+                btnSearchUser.Enabled = false;
+                cbFilter.Enabled = false;
+
+                uctrlPersonDetails1.ShowDetails(_PersonID);
+            }
 
         }
 
