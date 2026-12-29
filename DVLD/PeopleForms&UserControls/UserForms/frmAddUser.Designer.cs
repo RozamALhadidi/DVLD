@@ -161,7 +161,6 @@
             // 
             this.uctrlLoginInfo1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.uctrlLoginInfo1.ConfirmPassword = "";
-            this.uctrlLoginInfo1.ID = ((short)(-1));
             this.uctrlLoginInfo1.IsActive = false;
             this.uctrlLoginInfo1.Location = new System.Drawing.Point(64, 60);
             this.uctrlLoginInfo1.Name = "uctrlLoginInfo1";

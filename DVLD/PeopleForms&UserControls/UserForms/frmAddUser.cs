@@ -1,4 +1,5 @@
-﻿using DVLD_BusinessLayers;
+﻿using DVLD.PeopleForms_UserControls.PersonForms;
+using DVLD_BusinessLayers;
 using System;
 using System.Drawing;
 using System.Linq;
@@ -10,6 +11,7 @@ namespace DVLD.PeopleForms_UserControls
     public partial class frmAddUser : Form
     {
         clsUser User;
+
         public frmAddUser()
         {
             InitializeComponent();

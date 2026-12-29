@@ -1,4 +1,5 @@
-﻿using DVLD_BusinessLayers;
+﻿using DVLD.People;
+using DVLD_BusinessLayers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -291,7 +292,7 @@ namespace DVLD.PeopleForms_UserControls
         {
             if (GetSelectedID() == -1)
                 return;
-            Form frm = new frmChangePassword(GetSelectedID());
+            Form frm = new frmEditUser(GetSelectedID(),true);
             frm.ShowDialog();
             RefreshData();
         }
