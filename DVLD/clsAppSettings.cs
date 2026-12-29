@@ -36,5 +36,7 @@ namespace DVLD
 
             return Path.Combine(PeopleImagesFolder, imageFileName);
         }
+
+        public static short CurrentUserID = -1;
     }
 }

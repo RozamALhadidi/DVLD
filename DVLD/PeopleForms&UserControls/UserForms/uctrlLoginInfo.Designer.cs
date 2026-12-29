@@ -114,7 +114,7 @@
             this.crownLabel17.AutoSize = true;
             this.crownLabel17.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.crownLabel17.ForeColor = System.Drawing.Color.White;
-            this.crownLabel17.Location = new System.Drawing.Point(144, 103);
+            this.crownLabel17.Location = new System.Drawing.Point(181, 103);
             this.crownLabel17.Name = "crownLabel17";
             this.crownLabel17.Size = new System.Drawing.Size(131, 49);
             this.crownLabel17.TabIndex = 265;
@@ -135,11 +135,11 @@
             this.crownLabel2.AutoSize = true;
             this.crownLabel2.Font = new System.Drawing.Font("Alexandria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.crownLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.crownLabel2.Location = new System.Drawing.Point(144, 307);
+            this.crownLabel2.Location = new System.Drawing.Point(144, 309);
             this.crownLabel2.Name = "crownLabel2";
-            this.crownLabel2.Size = new System.Drawing.Size(161, 49);
+            this.crownLabel2.Size = new System.Drawing.Size(168, 49);
             this.crownLabel2.TabIndex = 269;
-            this.crownLabel2.Text = "Password";
+            this.crownLabel2.Text = "Password:";
             // 
             // pictureBox4
             // 
@@ -191,9 +191,9 @@
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.label3.Location = new System.Drawing.Point(161, 532);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(144, 49);
+            this.label3.Size = new System.Drawing.Size(151, 49);
             this.label3.TabIndex = 277;
-            this.label3.Text = "Is Active";
+            this.label3.Text = "Is Active:";
             // 
             // pictureBox2
             // 
@@ -223,9 +223,9 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.label2.Location = new System.Drawing.Point(144, 201);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(171, 49);
+            this.label2.Size = new System.Drawing.Size(178, 49);
             this.label2.TabIndex = 271;
-            this.label2.Text = "UserName";
+            this.label2.Text = "UserName:";
             // 
             // tbPassword
             // 
@@ -270,9 +270,9 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.label1.Location = new System.Drawing.Point(29, 417);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(286, 49);
+            this.label1.Size = new System.Drawing.Size(293, 49);
             this.label1.TabIndex = 273;
-            this.label1.Text = "Confirm Password";
+            this.label1.Text = "Confirm Password:";
             // 
             // pictureBox3
             // 
