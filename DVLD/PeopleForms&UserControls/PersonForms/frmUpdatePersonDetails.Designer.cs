@@ -34,16 +34,15 @@
             // uctrlUpdatePerson1
             // 
             this.uctrlUpdatePerson1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.uctrlUpdatePerson1.Location = new System.Drawing.Point(85, 51);
+            this.uctrlUpdatePerson1.Location = new System.Drawing.Point(63, 52);
             this.uctrlUpdatePerson1.Name = "uctrlUpdatePerson1";
-            this.uctrlUpdatePerson1.Size = new System.Drawing.Size(1662, 650);
+            this.uctrlUpdatePerson1.Size = new System.Drawing.Size(1648, 650);
             this.uctrlUpdatePerson1.TabIndex = 0;
             // 
             // frmUpdatePersonDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.ClientSize = new System.Drawing.Size(1801, 1066);
             this.Controls.Add(this.uctrlUpdatePerson1);

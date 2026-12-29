@@ -15,6 +15,16 @@ namespace DVLD.PeopleForms_UserControls
         public frmShowUserDetails(short id)
         {
             InitializeComponent();
+            this.BackColor = AppTheme.FormBackColor;
+            this.Size = AppTheme.MedForms;
+            uctrlUserDetails1.ShowUserData(id);
         }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+       
     }
 }
