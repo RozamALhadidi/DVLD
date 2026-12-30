@@ -12,7 +12,7 @@ namespace DVLD.People
         {
             InitializeComponent();
 
-            this.Size = AppTheme.MainForms;
+            this.Size = AppTheme.MainFormsSize;
             this.BackColor = AppTheme.FormBackColor;
 
             RefreshData();

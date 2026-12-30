@@ -16,7 +16,7 @@ namespace DVLD.PeopleForms_UserControls
         {
             InitializeComponent();
             this.BackColor = AppTheme.FormBackColor;
-            this.Size = AppTheme.MedForms;
+            this.Size = AppTheme.MedFormsSize;
             uctrlUserDetails1.ShowUserData(id);
         }
 

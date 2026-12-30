@@ -58,76 +58,82 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="clsAppSettings.cs" />
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.cs">
+    <Compile Include="Forms\frmLoginScreen.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.Designer.cs">
+    <Compile Include="Forms\frmLoginScreen.Designer.cs">
+      <DependentUpon>frmLoginScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.Designer.cs">
       <DependentUpon>frmAddNewPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.Designer.cs">
       <DependentUpon>uctrlPersonDetailsWithFilter.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmAddUser.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmAddUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmAddUser.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmAddUser.Designer.cs">
       <DependentUpon>frmAddUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmChangePassword.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmChangePassword.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmChangePassword.Designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmEditUser.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmEditUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmEditUser.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmEditUser.Designer.cs">
       <DependentUpon>frmEditUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmManagePeople.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmManagePeople.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmManagePeople.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmManagePeople.Designer.cs">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmManageUser.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmManageUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmManageUser.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmManageUser.Designer.cs">
       <DependentUpon>frmManageUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmShowUserDetails.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmShowUserDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\frmShowUserDetails.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\frmShowUserDetails.Designer.cs">
       <DependentUpon>frmShowUserDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmUpdatePersonDetails.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmUpdatePersonDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmUpdatePersonDetails.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmUpdatePersonDetails.Designer.cs">
       <DependentUpon>frmUpdatePersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.Designer.cs">
       <DependentUpon>uctrlAddNewPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.Designer.cs">
       <DependentUpon>uctrlLoginInfo.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\uctrlUserDetails.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\uctrlUserDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\UserForms\uctrlUserDetails.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\UserForms\uctrlUserDetails.Designer.cs">
       <DependentUpon>uctrlUserDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
@@ -145,24 +151,24 @@
     <Compile Include="App.Designer.cs">
       <DependentUpon>App.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmShowPersonDetails.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmShowPersonDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\frmShowPersonDetails.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmShowPersonDetails.Designer.cs">
       <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetails.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetails.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetails.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetails.Designer.cs">
       <DependentUpon>uctrlPersonDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.Designer.cs">
+    <Compile Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.Designer.cs">
       <DependentUpon>uctrlUpdatePerson.cs</DependentUpon>
     </Compile>
     <Compile Include="Theme\AppTheme.cs" />
@@ -194,46 +200,49 @@
     <EmbeddedResource Include="App.resx">
       <DependentUpon>App.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.resx">
+    <EmbeddedResource Include="Forms\frmLoginScreen.resx">
+      <DependentUpon>frmLoginScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmAddNewPerson.resx">
       <DependentUpon>frmAddNewPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\frmManagePeople.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmManagePeople.resx">
       <DependentUpon>frmManagePeople.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetailsWithFilter.resx">
       <DependentUpon>uctrlPersonDetailsWithFilter.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmAddUser.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\UserForms\frmAddUser.resx">
       <DependentUpon>frmAddUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmEditUser.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\UserForms\frmEditUser.resx">
       <DependentUpon>frmEditUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmManageUser.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\UserForms\frmManageUser.resx">
       <DependentUpon>frmManageUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\frmShowPersonDetails.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmShowPersonDetails.resx">
       <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\frmUpdatePersonDetails.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\frmUpdatePersonDetails.resx">
       <DependentUpon>frmUpdatePersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlAddNewPerson.resx">
       <DependentUpon>uctrlAddNewPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetails.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlPersonDetails.resx">
       <DependentUpon>uctrlPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\PersonForms\uctrlUpdatePerson.resx">
       <DependentUpon>uctrlUpdatePerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\frmShowUserDetails.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\UserForms\frmShowUserDetails.resx">
       <DependentUpon>frmShowUserDetails.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\UserForms\uctrlLoginInfo.resx">
       <DependentUpon>uctrlLoginInfo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="PeopleForms&amp;UserControls\UserForms\uctrlUserDetails.resx">
+    <EmbeddedResource Include="Forms\PeopleForms&amp;UserControls\UserForms\uctrlUserDetails.resx">
       <DependentUpon>uctrlUserDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -629,6 +638,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\left.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\photo_2026-12-29_16-54-21.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Login-Screen.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Login-Screen-4K.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

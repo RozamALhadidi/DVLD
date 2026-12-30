@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD_BusinessLayers;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -38,5 +39,12 @@ namespace DVLD
         }
 
         public static short CurrentUserID = -1;
+        public static clsUser CurrentUser;
+
+        public static clsUser GetCurrentUser()
+        {
+            CurrentUser = clsUser.GetUserByID(CurrentUserID);
+            return CurrentUser;
+        }
     }
 }

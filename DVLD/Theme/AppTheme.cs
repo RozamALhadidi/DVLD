@@ -23,8 +23,10 @@ namespace DVLD
         public static readonly Color BorderClickColor = Color.Black;
 
         public static readonly Size UserFormsSize = new Size(1070, 650);
-        public static readonly Size MedForms = new Size(1200, 800);
-        public static readonly Size MainForms = new Size(1800, 1200);
+        public static readonly Size MedFormsSize = new Size(1200, 800);
+        public static readonly Size MainFormsSize = new Size(1800, 1200);
+        public static readonly Size LoginScreen = new Size(1200,600);
+
 
         public static readonly Color PrimaryTextColor = Color.FromArgb(224, 224, 244);
 

@@ -18,7 +18,7 @@ namespace DVLD.PeopleForms_UserControls
         {
             InitializeComponent();
             this.BackColor = AppTheme.FormBackColor;
-            this.Size = AppTheme.MainForms;
+            this.Size = AppTheme.MainFormsSize;
         }
 
         private void frmManageUser_Load(object sender, EventArgs e)

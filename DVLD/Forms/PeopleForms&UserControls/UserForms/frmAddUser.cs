@@ -15,7 +15,7 @@ namespace DVLD.PeopleForms_UserControls
         public frmAddUser()
         {
             InitializeComponent();
-            this.Size = AppTheme.MedForms;
+            this.Size = AppTheme.MedFormsSize;
             User = new clsUser();
 
             uctrlPersonDetailsWithFilter1.GetID += GetUserID;
