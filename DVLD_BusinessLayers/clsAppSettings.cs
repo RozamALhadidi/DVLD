@@ -16,6 +16,7 @@ namespace DVLD
         public static readonly string PeopleImagesFolder = Path.Combine(ProjectRootFolder, "People_Images");
         public static readonly string LogsFolder = Path.Combine(AppDataFolder, "Logs");
 
+        public static readonly string RememberMeLogPath = Path.Combine(Application.StartupPath, "RememberMeLog.txt");
         public static void EnsureFoldersExist()
         {
             if (!Directory.Exists(AppDataFolder))
@@ -37,7 +38,11 @@ namespace DVLD
 
             return Path.Combine(PeopleImagesFolder, imageFileName);
         }
-
+        public static void EnsureRemeberMeLogExist()
+        {
+            if (!File.Exists(RememberMeLogPath))
+                    File.WriteAllText(RememberMeLogPath, "Username: " + Environment.NewLine + "Password:");
+        }
         public static short CurrentUserID = -1;
         public static clsUser CurrentUser;
 
@@ -46,5 +51,12 @@ namespace DVLD
             CurrentUser = clsUser.GetUserByID(CurrentUserID);
             return CurrentUser;
         }
+        public class clsRememberMe
+        {
+            public string Username;
+            public string Password;
+        }
+        public static clsRememberMe RememberMeUser = new clsRememberMe();
+
     }
 }

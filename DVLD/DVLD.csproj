@@ -57,7 +57,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="clsAppSettings.cs" />
     <Compile Include="Forms\frmLoginScreen.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -141,6 +140,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="Theme\SlateCheckBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Theme\SlateColorTable.cs" />
     <Compile Include="Theme\SlateDarkButton.cs">
       <SubType>Component</SubType>
@@ -181,10 +183,19 @@
     <Compile Include="Theme\SlateDateTimePicker.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Theme\SlateEyeButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Theme\SlateLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Theme\SlatePanel.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Theme\SlatePictureBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Theme\SlateProgressBar.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Theme\SlateRadioButton.cs">
@@ -647,6 +658,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Login-Screen-4K.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\entrance.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eye.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -7,6 +7,8 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.IO;
+using DVLD;
 
 namespace DVLD_BusinessLayers
 {
@@ -80,6 +82,22 @@ namespace DVLD_BusinessLayers
         {
             return (clsUserDataAccess.IsPersonHasUser(personid));
         }
+        public static bool IsUsernameExist(string Username)
+        {
+            return (clsUserDataAccess.IsUsernameExist(Username));
+        }
+        public static bool IsPasswordCorrect(string Username,string Password)
+        {
+            return (clsUserDataAccess.IsPasswordCorrect(Username,Password));
+        }
+        public static bool IsUserActive(string Username)
+        {
+            return (clsUserDataAccess.IsUserActive(Username));
+        }
+        public static short GetUserIDbyUsername(string Username)
+        {
+            return (clsUserDataAccess.GetUserIDbyUsername(Username));
+        }
         public bool Save()
         {
             switch (_Mode)
@@ -96,8 +114,25 @@ namespace DVLD_BusinessLayers
                     return UpdateUser();
             } 
             return false;
+        }
 
+        public static void SaveRememberMeUserInFile()
+        {
+            List<string> CurrentUserData = new List<string>();
+            CurrentUserData.Add("Username: "+clsAppSettings.RememberMeUser.Username);
+            CurrentUserData.Add("Password: "+clsAppSettings.RememberMeUser.Password);
+            File.WriteAllLines(clsAppSettings.RememberMeLogPath, CurrentUserData);
+        }
+        public static void ReadRememberMeUserFromFile()
+        {
+            if (!File.Exists(clsAppSettings.RememberMeLogPath)) return;
 
+            string[] CurrentUserData = File.ReadAllLines(clsAppSettings.RememberMeLogPath);
+
+            if (CurrentUserData.Length < 2) return;
+
+            clsAppSettings.RememberMeUser.Username = CurrentUserData[0].Replace("Username: ","");
+            clsAppSettings.RememberMeUser.Password = CurrentUserData[1].Replace("Password: ","");
         }
     }
 }

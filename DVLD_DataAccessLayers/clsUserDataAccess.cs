@@ -7,6 +7,7 @@ using System.Runtime.Serialization;
 using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace DVLD_DataAccessLayers
 {
@@ -47,7 +48,108 @@ namespace DVLD_DataAccessLayers
             }
             return isfound;
         }
+        public static short GetUserIDbyUsername(string Username)
+        {
+            short UserID = -1;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
+            string query = @"SELECT UserID from USERS WHERE Username=@Username
+                        SELECT SCOPE_IDENTITY()";
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@Username", Username);
+
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                UserID = (obj != null&&short.TryParse(obj.ToString(),out short ID)?ID:(short)-1);
+
+            }
+            catch (Exception ex)
+            {
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+
+            return UserID;
+        }
+        public static bool IsUsernameExist(string Username)
+        {
+            bool isfound = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT 1 from USERS WHERE Username=@Username";
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@Username", Username);
+
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                isfound=(obj != null);
+                 
+            }
+            catch(Exception ex)
+            {
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+
+            return isfound;
+        }
+        public static bool IsPasswordCorrect(string Username,string Password)
+        {
+            bool isfound = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT 1 from USERS WHERE Username=@Username and Password=@Password";
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@Username", Username);
+            cmd.Parameters.AddWithValue("@Password", Password);
+
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                isfound = (obj != null);
+
+            }
+            catch (Exception ex)
+            {
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+
+            return isfound;
+        }
+        public static bool IsUserActive(string Username)
+        {
+            bool isfound = false;
+            SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT 1 from USERS WHERE Username=@Username and IsActive=1";
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            cmd.Parameters.AddWithValue("@Username", Username);
+
+            try
+            {
+                con.Open();
+                object obj = cmd.ExecuteScalar();
+                isfound = (obj != null);
+
+            }
+            catch (Exception ex)
+            {
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
+            }
+
+            return isfound;
+        }
         public static short AddNewUser(short PersonID, string UserName,  string Password,  bool IsActive)
         {
             SqlConnection con = new SqlConnection(clsDataAccessSettings.ConnectionString);
@@ -71,7 +173,8 @@ namespace DVLD_DataAccessLayers
             }
             catch(Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show("error: " + ex);
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
             }
             finally
             {
@@ -109,7 +212,8 @@ namespace DVLD_DataAccessLayers
             }
             catch(Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show("Error: " + ex);
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
             }
             finally
             {
@@ -136,7 +240,8 @@ namespace DVLD_DataAccessLayers
             }
             catch(Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show("error: " + ex);
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
             }
             finally
             {
@@ -166,7 +271,8 @@ namespace DVLD_DataAccessLayers
             }
             catch(Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show("Error: " + ex);
+
+                System.Windows.Forms.MessageBox.Show("Error: " + ex.Message);
             }
             finally
             {

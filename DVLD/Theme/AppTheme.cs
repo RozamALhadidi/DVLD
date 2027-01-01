@@ -25,8 +25,7 @@ namespace DVLD
         public static readonly Size UserFormsSize = new Size(1070, 650);
         public static readonly Size MedFormsSize = new Size(1200, 800);
         public static readonly Size MainFormsSize = new Size(1800, 1200);
-        public static readonly Size LoginScreen = new Size(1200,600);
-
+        public static readonly Size LoginScreenSize = new Size(1800, 900);
 
         public static readonly Color PrimaryTextColor = Color.FromArgb(224, 224, 244);
 
@@ -36,8 +35,8 @@ namespace DVLD
 
         public static readonly Color AltRowBackColor = Color.FromArgb(53, 56, 58);
 
-        public static readonly  Color  iconColor1 = ColorTranslator.FromHtml("#A7B3C5");
-        public static readonly Color  iconColor2 = ColorTranslator.FromHtml("#38BDF8");
+        public static readonly Color iconColor1 = ColorTranslator.FromHtml("#A7B3C5");
+        public static readonly Color iconColor2 = ColorTranslator.FromHtml("#38BDF8");
 
         public static Image ChangeIconColor(Image originalImage, Color newColor)
         {

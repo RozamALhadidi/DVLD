@@ -18,6 +18,7 @@ namespace DVLD
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             clsAppSettings.EnsureFoldersExist();
+            clsAppSettings.EnsureRemeberMeLogExist();
             Application.Run(new frmLoginScreen());
         }
     }
