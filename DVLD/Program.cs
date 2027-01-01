@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD.Forms;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -17,7 +18,8 @@ namespace DVLD
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             clsAppSettings.EnsureFoldersExist();
-            Application.Run(new App());
+            clsAppSettings.EnsureRemeberMeLogExist();
+            Application.Run(new frmLoginScreen());
         }
     }
 }

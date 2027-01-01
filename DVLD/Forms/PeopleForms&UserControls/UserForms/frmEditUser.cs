@@ -20,7 +20,7 @@ namespace DVLD.PeopleForms_UserControls
         public frmEditUser(short UserID,bool PasswordChangePage=false)
         {
             InitializeComponent();
-            this.Size = AppTheme.MedForms;
+            this.Size = AppTheme.MedFormsSize;
 
             //uctrlPersonDetailsWithFilter1.GetID += GetUserID;
             if (UserID >= 0)
